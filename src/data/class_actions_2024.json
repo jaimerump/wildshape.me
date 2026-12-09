@@ -14,7 +14,8 @@
     "levelRequirement": 2,
     "name": "Wild Companion",
     "description": "As a Magic action you can expend a spell slot or a use of Wild Shape to cast the Find Familiar spell without Material components.",
-    "actionType": "Free Action"
+    "actionType": "Free Action",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -40,7 +41,8 @@
     "name": "Land's Aid",
     "description": "As a Magic action you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draing thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save, or half as much damage on a sucessful one. One creature of your choice in that area regains 2d6 Hit Points. The damage and healing increase to 3d6 at 10th level, and 4d6 at 14th level.",
     "actionType": "Action",
-    "range": "60 feet"
+    "range": "60 feet",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -50,7 +52,8 @@
     "name": "Nature's Sanctuary",
     "description": "As a Magic action you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the grouns within 120 feet of yourself. They last for 1 minute, or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature's Ward while there.",
     "actionType": "Action",
-    "range": "120 feet"
+    "range": "120 feet",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -60,7 +63,8 @@
     "name": "Move Nature's Sanctuary",
     "description": "As a Bonus Action, you can move your Nature's Sanctuary up to 60 feet to a ground surface within 120 feet of yourself.",
     "actionType": "Bonus Action",
-    "range": "120 feet"
+    "range": "120 feet",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -118,7 +122,8 @@
     "actionType": "Bonus Action",
     "range": "30 feet",
     "damage": "1d8 + Wisdom modifier",
-    "damageType": "Healing"
+    "damageType": "Healing",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",

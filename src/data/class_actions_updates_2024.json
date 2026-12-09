@@ -1,0 +1,13 @@
+[
+  { "name": "Wild Companion", "wildshapeUsability": "requiresBeastSpells" },
+  { "name": "Land's Aid", "wildshapeUsability": "requiresBeastSpells" },
+  { "name": "Nature's Sanctuary", "wildshapeUsability": "requiresBeastSpells" },
+  {
+    "name": "Move Nature's Sanctuary",
+    "wildshapeUsability": "requiresBeastSpells"
+  },
+  {
+    "name": "Starry Form: Chalice",
+    "wildshapeUsability": "requiresBeastSpells"
+  }
+]

@@ -4,7 +4,8 @@
     "name": "Druidic",
     "description": "You know the Druidic language and can speak with plants and animals. You can use this language to communicate with plants and animals as if they were a human.",
     "className": "Druid",
-    "levelRequirement": 1
+    "levelRequirement": 1,
+    "wildshapeUsability": "never"
   },
   {
     "source": "class",
@@ -81,7 +82,8 @@
     "description": "When you finish a short rest, you can cast Dream, Scrying, or Teleportation Circle without expending a spell slot. Once you use this feature, you can't use it again until you finish a Long Rest. If you cast Teleportation Circle this way, it takes you to the last location where you finished a Long Rest on the current plane.",
     "className": "Druid",
     "levelRequirement": 6,
-    "subclass": "Circle of Dreams"
+    "subclass": "Circle of Dreams",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -91,8 +93,13 @@
     "levelRequirement": 2,
     "subclass": "Circle of the Shepherd",
     "modifies": [
-      { "targetType": "druid", "field": "language", "value": "Sylvan" }
-    ]
+      {
+        "targetType": "druid",
+        "field": "language",
+        "value": "Sylvan"
+      }
+    ],
+    "wildshapeUsability": "never"
   },
   {
     "source": "class",
@@ -116,7 +123,8 @@
     "subclass": "Circle of the Shepherd",
     "levelRequirement": 2,
     "name": "Spirit Totem: Unicorn Spirit",
-    "description": "You and your allies gain advantage on all ability checks made to detect creatures in the spirit's aura. If you cast a spell using a spell slot that restores hit points to any creature inside or outside the aura, each creature of your choice in the aura also regains hit points equal to your druid level."
+    "description": "You and your allies gain advantage on all ability checks made to detect creatures in the spirit's aura. If you cast a spell using a spell slot that restores hit points to any creature inside or outside the aura, each creature of your choice in the aura also regains hit points equal to your druid level.",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -124,7 +132,8 @@
     "subclass": "Circle of the Shepherd",
     "levelRequirement": 6,
     "name": "Mighty Summoner",
-    "description": "Any beasts or fey summoned or created by a spell that you cast gains the following benefits. It gains an extra 2 Hit Points per Hit Die it has. The damage from its natural weapons is considered magical for the purpose of overcoming immunity or resistance to nonmagical attacks and damage."
+    "description": "Any beasts or fey summoned or created by a spell that you cast gains the following benefits. It gains an extra 2 Hit Points per Hit Die it has. The damage from its natural weapons is considered magical for the purpose of overcoming immunity or resistance to nonmagical attacks and damage.",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -132,7 +141,8 @@
     "subclass": "Circle of the Shepherd",
     "levelRequirement": 10,
     "name": "Guardian Spirit",
-    "description": "When a beast or fey that you summoned or created with a spell ends its turn in your Spirit Totem aura, that creature regains a number of hit points equal to half your druid level."
+    "description": "When a beast or fey that you summoned or created with a spell ends its turn in your Spirit Totem aura, that creature regains a number of hit points equal to half your druid level.",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -148,7 +158,8 @@
     "subclass": "Circle of the Stars",
     "levelRequirement": 2,
     "name": "Star Map",
-    "description": "You know the Guidance cantrip. You have the Guiding Bolt spell prepared, it is a Druid spell for you, and it doesn't count against the number of spells you can prepare. You can cast Guiding Bolt without expending a spell slot a number of times equal to your Proficiency Bonus per Long Rest. You can replace the Star Map by performing a ritual during a Short or Long Rest."
+    "description": "You know the Guidance cantrip. You have the Guiding Bolt spell prepared, it is a Druid spell for you, and it doesn't count against the number of spells you can prepare. You can cast Guiding Bolt without expending a spell slot a number of times equal to your Proficiency Bonus per Long Rest. You can replace the Star Map by performing a ritual during a Short or Long Rest.",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -208,7 +219,8 @@
     "subclass": "Circle of Wildfire",
     "levelRequirement": 6,
     "name": "Enhanced Bond",
-    "description": "When your Wildfire Spirit is summoned and you cast a spell that deals fire damage or restores hit points, you can add a d8 to the damage or healing. When you cast a spell with a range other than Self, you can have the spell originate from your Wildfire Spirit."
+    "description": "When your Wildfire Spirit is summoned and you cast a spell that deals fire damage or restores hit points, you can add a d8 to the damage or healing. When you cast a spell with a range other than Self, you can have the spell originate from your Wildfire Spirit.",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",

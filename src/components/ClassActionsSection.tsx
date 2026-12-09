@@ -6,6 +6,7 @@ import actions2024 from '../data/class_actions_2024.json';
 import { ClassAction, DnDClass, Edition, SpeciesAction } from '../models';
 import { useDruidStore } from '../store/useDruidStore';
 import { getActiveClassActions } from '../utils/calculations/classFeatures';
+import { filterActionsForWildshape } from '../utils/calculations/wildshapeRelevance';
 
 interface DisplayAction {
   name: string;
@@ -27,6 +28,10 @@ interface DisplayAction {
 interface Props {
   beastActions?: SpeciesAction[];
   beastName?: string;
+  /** When true, hide class actions that aren't usable in beast form. */
+  wildshaped?: boolean;
+  /** Whether the druid has the Beast Spells feature (only used when wildshaped). */
+  beastSpellsAvailable?: boolean;
 }
 
 const CLASS_DEFS: Record<Edition, DnDClass> = {
@@ -46,7 +51,12 @@ const CLASS_DEFS: Record<Edition, DnDClass> = {
   },
 };
 
-export function ClassActionsSection({ beastActions, beastName }: Props) {
+export function ClassActionsSection({
+  beastActions,
+  beastName,
+  wildshaped = false,
+  beastSpellsAvailable = false,
+}: Props) {
   const edition = useDruidStore((s) => s.edition);
   const druidLevel = useDruidStore((s) => s.druidLevel);
   const druidCircle = useDruidStore((s) => s.druidCircle);
@@ -57,8 +67,12 @@ export function ClassActionsSection({ beastActions, beastName }: Props) {
     druidCircle
   );
 
+  const visibleClassActions = wildshaped
+    ? filterActionsForWildshape(activeClassActions, beastSpellsAvailable)
+    : activeClassActions;
+
   const allActions: DisplayAction[] = [
-    ...activeClassActions.map((a) => ({
+    ...visibleClassActions.map((a) => ({
       name: a.name,
       actionType: a.actionType,
       levelRequirement: a.levelRequirement,
