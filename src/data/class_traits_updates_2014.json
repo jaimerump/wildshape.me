@@ -1,0 +1,13 @@
+[
+  { "name": "Druidic", "wildshapeUsability": "never" },
+  { "name": "Speech of the Woods", "wildshapeUsability": "never" },
+  { "name": "Walker in Dreams", "wildshapeUsability": "requiresBeastSpells" },
+  { "name": "Star Map", "wildshapeUsability": "requiresBeastSpells" },
+  {
+    "name": "Spirit Totem: Unicorn Spirit",
+    "wildshapeUsability": "requiresBeastSpells"
+  },
+  { "name": "Mighty Summoner", "wildshapeUsability": "requiresBeastSpells" },
+  { "name": "Guardian Spirit", "wildshapeUsability": "requiresBeastSpells" },
+  { "name": "Enhanced Bond", "wildshapeUsability": "requiresBeastSpells" }
+]

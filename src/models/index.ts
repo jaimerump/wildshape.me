@@ -71,6 +71,16 @@ export type ActionType = 'Action' | 'Bonus Action' | 'Reaction' | 'Free Action';
 export type AttackType = 'Melee' | 'Ranged';
 
 /**
+ * How usable a class feature is while the druid is wildshaped:
+ * - 'always': usable in beast form (the default when unset)
+ * - 'never': unusable while wildshaped (e.g. requires speaking, or grants
+ *   proficiencies irrelevant in beast form)
+ * - 'requiresBeastSpells': unusable until the Beast Spells feature is available
+ *   (requires casting a spell or using a Magic action)
+ */
+export type WildshapeUsability = 'always' | 'never' | 'requiresBeastSpells';
+
+/**
  * Creature senses
  */
 export interface Senses {
@@ -154,6 +164,7 @@ export interface ClassTrait {
   modifies?: TraitModification[];
   choiceGroupKey?: string;
   choiceLabel?: string;
+  wildshapeUsability?: WildshapeUsability;
 }
 
 export interface FeatTrait {
@@ -201,6 +212,7 @@ export interface ClassAction extends BaseAction {
   className: string;
   levelRequirement: number;
   subclass?: string;
+  wildshapeUsability?: WildshapeUsability;
 }
 
 export interface FeatAction extends BaseAction {

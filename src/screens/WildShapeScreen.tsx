@@ -33,6 +33,10 @@ import {
   canWildShapeSwimming,
   getMaxWildShapeCR,
 } from '../utils/calculations/wildShape';
+import {
+  filterTraitsForWildshape,
+  hasBeastSpells,
+} from '../utils/calculations/wildshapeRelevance';
 
 const CLASS_DEFS: Record<Edition, DnDClass> = {
   '2014': {
@@ -183,6 +187,10 @@ export function WildShapeScreen() {
       wildshaped = null;
     }
   }
+
+  const beastSpellsAvailable = wildshaped
+    ? hasBeastSpells(wildshaped.traits)
+    : false;
 
   return (
     <ScrollView
@@ -439,13 +447,20 @@ export function WildShapeScreen() {
           {/* Horizontal rule above passive traits */}
           <View className="border-t border-gray-200 my-3" />
 
-          <PassiveTraitsSection traits={wildshaped.traits} />
+          <PassiveTraitsSection
+            traits={filterTraitsForWildshape(
+              wildshaped.traits,
+              beastSpellsAvailable
+            )}
+          />
 
           <ClassActionsSection
             beastActions={wildshaped.actions.filter(
               (a): a is SpeciesAction => a.source === 'species'
             )}
             beastName={wildshaped.sourceBeast.name}
+            wildshaped
+            beastSpellsAvailable={beastSpellsAvailable}
           />
         </View>
       )}

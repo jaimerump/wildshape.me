@@ -4,7 +4,8 @@
     "name": "Druidic",
     "description": "You know the Druidic language and can speak with plants and animals. You can use this language to communicate with plants and animals as if they were a human.",
     "className": "Druid",
-    "levelRequirement": 1
+    "levelRequirement": 1,
+    "wildshapeUsability": "never"
   },
   {
     "source": "class",
@@ -13,7 +14,8 @@
     "className": "Druid",
     "levelRequirement": 1,
     "choiceGroupKey": "primal-order",
-    "choiceLabel": "Magician"
+    "choiceLabel": "Magician",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -22,7 +24,8 @@
     "className": "Druid",
     "levelRequirement": 1,
     "choiceGroupKey": "primal-order",
-    "choiceLabel": "Warden"
+    "choiceLabel": "Warden",
+    "wildshapeUsability": "never"
   },
   {
     "source": "class",
@@ -31,7 +34,8 @@
     "className": "Druid",
     "levelRequirement": 7,
     "choiceGroupKey": "elemental-fury",
-    "choiceLabel": "Potent Spellcasting"
+    "choiceLabel": "Potent Spellcasting",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -49,7 +53,8 @@
     "className": "Druid",
     "levelRequirement": 15,
     "choiceGroupKey": "elemental-fury",
-    "choiceLabel": "Potent Spellcasting"
+    "choiceLabel": "Potent Spellcasting",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -87,7 +92,8 @@
     "description": "You can cast one of your Circle spells without expending a spell slot once per Long Rest. When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level less than or equal to half of your Druid level (round up), and none of them can be level 6+. Once you recover spell slots with this feature, you can't do so again until you finish a Long Rest.",
     "className": "Druid",
     "subclass": "Circle of the Land",
-    "levelRequirement": 6
+    "levelRequirement": 6,
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
@@ -128,7 +134,10 @@
         "targetName": "constitution",
         "field": "bonus",
         "operation": "add",
-        "value": { "type": "abilityModifier", "ability": "wisdom" },
+        "value": {
+          "type": "abilityModifier",
+          "ability": "wisdom"
+        },
         "onlyWhileWildshaped": true
       }
     ]
@@ -163,7 +172,11 @@
         "field": "range",
         "value": "10 feet"
       },
-      { "targetType": "druid", "field": "swimSpeed", "value": "equal to Speed" }
+      {
+        "targetType": "druid",
+        "field": "swimSpeed",
+        "value": "equal to Speed"
+      }
     ]
   },
   {
@@ -196,7 +209,8 @@
     "subclass": "Circle of the Stars",
     "levelRequirement": 3,
     "name": "Star Map",
-    "description": "While holding your Star Map, you have Guidance and Guiding Bolt prepared, and you can cast Guiding Bolt without expending a spell slot a number of times equal to your Wisdom modifier per Long Rest. If you lose the map, you can perform a 1-hour ceremony to magically create a replacement during a Short or Long Rest."
+    "description": "While holding your Star Map, you have Guidance and Guiding Bolt prepared, and you can cast Guiding Bolt without expending a spell slot a number of times equal to your Wisdom modifier per Long Rest. If you lose the map, you can perform a 1-hour ceremony to magically create a replacement during a Short or Long Rest.",
+    "wildshapeUsability": "requiresBeastSpells"
   },
   {
     "source": "class",
