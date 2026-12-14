@@ -3,9 +3,16 @@ import { Text, View } from 'react-native';
 
 import actions2014 from '../data/class_actions_2014.json';
 import actions2024 from '../data/class_actions_2024.json';
-import { ClassAction, DnDClass, Edition, SpeciesAction } from '../models';
+import {
+  AbilityName,
+  ClassAction,
+  DnDClass,
+  Edition,
+  SpeciesAction,
+} from '../models';
 import { useDruidStore } from '../store/useDruidStore';
 import { getActiveClassActions } from '../utils/calculations/classFeatures';
+import { getSelectedQualifyingFeats } from '../utils/calculations/feats';
 import { filterActionsForWildshape } from '../utils/calculations/wildshapeRelevance';
 
 interface DisplayAction {
@@ -60,6 +67,13 @@ export function ClassActionsSection({
   const edition = useDruidStore((s) => s.edition);
   const druidLevel = useDruidStore((s) => s.druidLevel);
   const druidCircle = useDruidStore((s) => s.druidCircle);
+  const feats = useDruidStore((s) => s.feats);
+  const strength = useDruidStore((s) => s.strength);
+  const dexterity = useDruidStore((s) => s.dexterity);
+  const constitution = useDruidStore((s) => s.constitution);
+  const intelligence = useDruidStore((s) => s.intelligence);
+  const wisdom = useDruidStore((s) => s.wisdom);
+  const charisma = useDruidStore((s) => s.charisma);
 
   const activeClassActions = getActiveClassActions(
     CLASS_DEFS[edition],
@@ -70,6 +84,21 @@ export function ClassActionsSection({
   const visibleClassActions = wildshaped
     ? filterActionsForWildshape(activeClassActions, beastSpellsAvailable)
     : activeClassActions;
+
+  const abilities: Record<AbilityName, number> = {
+    strength,
+    dexterity,
+    constitution,
+    intelligence,
+    wisdom,
+    charisma,
+  };
+  const selectedFeats = getSelectedQualifyingFeats(
+    feats,
+    edition,
+    druidLevel,
+    abilities
+  );
 
   const allActions: DisplayAction[] = [
     ...visibleClassActions.map((a) => ({
@@ -103,6 +132,24 @@ export function ClassActionsSection({
       description: a.description,
       additionalEffects: a.additionalEffects,
     })),
+    ...selectedFeats.flatMap((feat) =>
+      feat.actions.map((a) => ({
+        name: a.name,
+        actionType: a.actionType,
+        levelRequirement: feat.levelRequirement,
+        sourceLabel: feat.name,
+        attackType: a.attackType,
+        toHitBonus: a.toHitBonus,
+        reach: a.reach,
+        range: a.range,
+        targets: a.targets,
+        damage: a.damage,
+        damageType: a.damageType,
+        alternativeDamageTypes: a.alternativeDamageTypes,
+        description: a.description,
+        additionalEffects: a.additionalEffects,
+      }))
+    ),
   ];
 
   const sortedActions = [...allActions].sort((a, b) => {

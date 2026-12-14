@@ -18,6 +18,7 @@ export interface DruidRecord {
   skillProficiencies: SkillProficiency[];
   skillOverrides: Partial<Record<string, number>>;
   traitChoices: Record<string, string>;
+  feats: string[];
 }
 
 export interface MultiDruidData extends DruidRecord {
@@ -44,6 +45,7 @@ export function recordFromDefaults(name: string): DruidRecord {
     skillProficiencies: [],
     skillOverrides: {},
     traitChoices: {},
+    feats: [],
   };
 }
 
@@ -53,21 +55,33 @@ export function migrateDruidStorage(
   persistedState: unknown,
   version: number
 ): MultiDruidData {
+  let data: MultiDruidData;
+
   if (version >= 1) {
-    return persistedState as MultiDruidData;
+    data = persistedState as MultiDruidData;
+  } else {
+    // v0 (legacy single-druid blob) -> multi-druid shape
+    const legacy = (persistedState ?? {}) as LegacyDruidState;
+    const defaults = recordFromDefaults('My Druid');
+    const record: DruidRecord = {
+      ...defaults,
+      ...legacy,
+    };
+    data = {
+      ...record,
+      druids: { [record.id]: record },
+      druidOrder: [record.id],
+      activeDruidId: record.id,
+    };
   }
 
-  const legacy = (persistedState ?? {}) as LegacyDruidState;
-  const defaults = recordFromDefaults('My Druid');
-  const record: DruidRecord = {
-    ...defaults,
-    ...legacy,
-  };
+  // v1 -> v2: ensure every record has a feats array
+  const druids = Object.fromEntries(
+    Object.entries(data.druids).map(([id, record]) => [
+      id,
+      { ...record, feats: record.feats ?? [] },
+    ])
+  );
 
-  return {
-    ...record,
-    druids: { [record.id]: record },
-    druidOrder: [record.id],
-    activeDruidId: record.id,
-  };
+  return { ...data, feats: data.feats ?? [], druids };
 }

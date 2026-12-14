@@ -23,6 +23,11 @@ import { useDruidStore } from '../store/useDruidStore';
 import { getAbilityModifier } from '../utils/calculations/abilityScores';
 import { getCarryingCapacity } from '../utils/calculations/carryingCapacity';
 import { getActiveClassTraits } from '../utils/calculations/classFeatures';
+import {
+  getFeatActions,
+  getFeatTraits,
+  getSelectedQualifyingFeats,
+} from '../utils/calculations/feats';
 import { getInitiativeBonus } from '../utils/calculations/initiative';
 import { getJumpDistances } from '../utils/calculations/jumping';
 import { getProficiencyBonusFromCR } from '../utils/calculations/proficiencyBonus';
@@ -119,6 +124,7 @@ export function WildShapeScreen() {
     (s) => s.savingThrowProficiencies
   );
   const skillProficiencies = useDruidStore((s) => s.skillProficiencies);
+  const feats = useDruidStore((s) => s.feats);
 
   const [selectedBeast, setSelectedBeast] = useState<Beast | null>(null);
 
@@ -154,6 +160,23 @@ export function WildShapeScreen() {
       druidCircle
     );
 
+    const abilities: Record<AbilityName, number> = {
+      strength,
+      dexterity,
+      constitution,
+      intelligence,
+      wisdom,
+      charisma,
+    };
+    const selectedFeats = getSelectedQualifyingFeats(
+      feats,
+      edition,
+      druidLevel,
+      abilities
+    );
+    const featTraits = getFeatTraits(selectedFeats);
+    const featActions = getFeatActions(selectedFeats);
+
     const druidObj: Druid = {
       id: druidId,
       name: druidName,
@@ -174,8 +197,8 @@ export function WildShapeScreen() {
       languages: [],
       savingThrowProficiencies,
       skillProficiencies,
-      traits: activeTraits,
-      actions: [],
+      traits: [...activeTraits, ...featTraits],
+      actions: featActions,
       equipment: [],
       totalCharacterLevel: druidLevel,
       druidLevel,
@@ -274,7 +297,11 @@ export function WildShapeScreen() {
             )}
             <Text className="text-sm text-gray-700">
               <Text className="font-semibold">Initiative:</Text>{' '}
-              {formatModifier(getInitiativeBonus(wildshaped.dexterity))}
+              {formatModifier(
+                getInitiativeBonus(wildshaped.dexterity, {
+                  bonuses: wildshaped.initiativeBonuses,
+                })
+              )}
             </Text>
           </View>
 

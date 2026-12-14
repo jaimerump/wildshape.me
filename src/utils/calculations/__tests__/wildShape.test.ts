@@ -2637,4 +2637,157 @@ describe('calculateWildshapedDruid', () => {
       expect(slamAction!.alternativeDamageTypes).toEqual(['Radiant']);
     });
   });
+
+  describe('Feat trait modifications (targetType: druid)', () => {
+    it('adds a flat movement bonus to the beast speed (Mobile)', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        druidLevel: 5,
+        traits: [
+          {
+            source: 'feat',
+            name: 'Mobile',
+            description: 'Your speed increases by 10 feet.',
+            modifies: [
+              {
+                targetType: 'druid',
+                field: 'walking',
+                operation: 'add',
+                value: 10,
+              },
+            ],
+          },
+        ],
+      });
+      const beast = createFullMockBeast({
+        edition: '2024',
+        movement: { walking: 40 },
+      });
+
+      const wildshaped = calculateWildshapedDruid(druid, beast);
+
+      expect(wildshaped.movement.walking).toBe(50);
+    });
+
+    it('collects a flat initiative bonus (Alert 2014)', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        traits: [
+          {
+            source: 'feat',
+            name: 'Alert',
+            description: '+5 to initiative.',
+            modifies: [
+              {
+                targetType: 'druid',
+                field: 'initiative',
+                operation: 'add',
+                value: 5,
+              },
+            ],
+          },
+        ],
+      });
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      const wildshaped = calculateWildshapedDruid(druid, beast);
+
+      expect(wildshaped.initiativeBonuses).toContain(5);
+    });
+
+    it('resolves a proficiency-bonus initiative value (Alert 2024)', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        druidLevel: 5,
+        totalCharacterLevel: 5,
+        traits: [
+          {
+            source: 'feat',
+            name: 'Alert',
+            description: 'Bonus to initiative equal to proficiency bonus.',
+            modifies: [
+              {
+                targetType: 'druid',
+                field: 'initiative',
+                operation: 'add',
+                value: { type: 'proficiencyBonus' },
+              },
+            ],
+          },
+        ],
+      });
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      const wildshaped = calculateWildshapedDruid(druid, beast);
+
+      // Proficiency bonus at level 5 is +3
+      expect(wildshaped.initiativeBonuses).toContain(3);
+    });
+
+    it('adds a flat passive perception bonus (Observant)', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        skillProficiencies: [],
+        wisdom: 10,
+        traits: [
+          {
+            source: 'feat',
+            name: 'Observant',
+            description: '+5 to passive Perception.',
+            modifies: [
+              {
+                targetType: 'druid',
+                field: 'passivePerception',
+                operation: 'add',
+                value: 5,
+              },
+            ],
+          },
+        ],
+      });
+      const beast = createFullMockBeast({
+        edition: '2024',
+        skillProficiencies: [],
+        wisdom: 10,
+      });
+
+      const base = 10; // 10 + wisdom mod (0) + no proficiency
+      const wildshaped = calculateWildshapedDruid(druid, beast);
+
+      expect(wildshaped.passivePerception).toBe(base + 5);
+    });
+
+    it('applies feat-sourced saving throw modifications', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        savingThrowProficiencies: [],
+        traits: [
+          {
+            source: 'feat',
+            name: 'Save Booster',
+            description: 'Boosts a save.',
+            modifies: [
+              {
+                targetType: 'savingThrow',
+                targetName: 'wisdom',
+                field: 'bonus',
+                operation: 'add',
+                value: 2,
+              },
+            ],
+          },
+        ],
+      });
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      const withoutFeat = calculateWildshapedDruid(
+        createMockDruid({ edition: '2024', savingThrowProficiencies: [] }),
+        beast
+      ).savingThrowBonuses.wisdom;
+      const withFeat = calculateWildshapedDruid(druid, beast).savingThrowBonuses
+        .wisdom;
+
+      expect(withFeat).toBe(withoutFeat + 2);
+    });
+  });
 });

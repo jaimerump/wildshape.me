@@ -1,0 +1,355 @@
+[
+  {
+    "name": "Alert",
+    "edition": "2024",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Alert",
+        "description": "You gain a bonus to your Initiative rolls equal to your Proficiency Bonus. Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat, unless either of you has the Incapacitated condition.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "initiative",
+            "operation": "add",
+            "value": { "type": "proficiencyBonus" }
+          }
+        ]
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Sharp Eye",
+    "edition": "2024",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Sharp Eye",
+        "description": "You have advantage on any ability check you make as part of the Search or the Study action. You can use this benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Survivor",
+    "edition": "2024",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Survivor",
+        "description": "When you roll Initiative, if you roll a 9 or lower on the d20, treat the roll as a 10. In addition, once per Long Rest, when you make a saving throw to avoid or end the Charmed or Frightened condition on yourself, you can use your reaction to add your Proficiency Bonus to the roll."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Tavern Brawler",
+    "edition": "2024",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Tavern Brawler",
+        "description": "Your Unarmed Strike deals 1d4 Bludgeoning damage. Whenever you roll a 1 on an Unarmed Strike's damage die, you can reroll the die and must use the new roll. Once per turn, when you hit a creature with an Unarmed Strike as part of the Attack action, you can also push it 5 feet away from yourself."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Athlete",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "dexterity"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Athlete",
+        "description": "When you have the Prone condition, standing up uses only 5 feet of your movement. Climbing doesn't cost you extra movement. You can make a running long jump or running high jump after moving only 5 feet rather than 10 feet."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Charger",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "dexterity"], "minScore": 13 }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Charger",
+        "actionType": "Bonus Action",
+        "description": "When you take the Dash action, you can use a Bonus Action to make one melee attack or to shove a creature, provided you moved at least 10 feet in a straight line immediately before this attack or shove.",
+        "additionalEffects": "If you move at least 10 feet in a straight line toward the target immediately before the attack hits, the attack deals an extra 1d8 damage; if you instead shove, you can push the target up to 10 feet."
+      }
+    ]
+  },
+  {
+    "name": "Crusher",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "constitution"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Crusher",
+        "description": "Once per turn, when you hit a creature with an attack that deals Bludgeoning damage, you can move it 5 feet to an unoccupied space if it is no more than one size larger than you. When you score a critical hit that deals Bludgeoning damage, attack rolls against that creature have advantage until the start of your next turn."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Durable",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Durable",
+        "description": "You have advantage on Death Saving Throws."
+      }
+    ],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Durable (Heal)",
+        "actionType": "Bonus Action",
+        "description": "As a Bonus Action, you can expend one of your Hit Point Dice, roll it, and regain a number of Hit Points equal to the roll plus your Constitution modifier (minimum of 1 Hit Point)."
+      }
+    ]
+  },
+  {
+    "name": "Grappler",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "dexterity"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Grappler",
+        "description": "You have advantage on attack rolls against a creature you are grappling. You can move a creature grappled by you if it is your size or smaller, and your speed isn't halved when dragging it. You can also use your Unarmed Strike's Grapple option as part of the Attack action."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Keen Mind",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [{ "abilities": ["intelligence"], "minScore": 13 }],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Keen Mind",
+        "description": "You can take the Study action as a Bonus Action. You also gain proficiency (or Expertise, if already proficient) in one of the following skills of your choice: Arcana, History, Investigation, Nature, or Religion."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Mage Slayer",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Mage Slayer",
+        "description": "When a creature within 5 feet of you makes a damage roll from a spell, you can use your reaction to make a melee attack against that creature. When you damage a creature that is concentrating on a spell, that creature has disadvantage on the next saving throw it makes to maintain concentration before the end of the current turn."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Observant",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["intelligence", "wisdom"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Observant",
+        "description": "You can take the Search action as a Bonus Action. You also gain proficiency (or Expertise, if already proficient) in one of the following skills of your choice: Insight, Investigation, or Perception."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Piercer",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "dexterity"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Piercer",
+        "description": "Once per turn, when you hit a creature with an attack that deals Piercing damage, you can reroll one of the attack's damage dice, and you must use the new roll. When you score a critical hit that deals Piercing damage, you can roll one additional damage die when determining the extra Piercing damage."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Poisoner",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Poisoner",
+        "description": "When you make a damage roll that deals Poison damage, it ignores resistance to Poison damage."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Resilient",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Resilient",
+        "description": "You gain proficiency in saving throws using one ability of your choice. (Set the corresponding saving throw proficiency in the Saving Throws section above.)"
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Sentinel",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "dexterity"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Sentinel",
+        "description": "When you hit a creature with an opportunity attack, the creature's speed becomes 0 for the rest of the turn. Creatures provoke an opportunity attack from you even if they take the Disengage action before leaving your reach. When a creature within 5 feet of you makes an attack against a target other than you, you can use your reaction to make a melee attack against the attacking creature."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Skulker",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [{ "abilities": ["dexterity"], "minScore": 13 }],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Skulker",
+        "description": "You have Blindsight with a range of 10 feet. You have advantage on any Dexterity (Stealth) check you make to Hide as a result of being lightly obscured. If you make an attack roll while hidden and the roll misses, making the attack doesn't reveal your location."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Slasher",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["strength", "dexterity"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Slasher",
+        "description": "Once per turn, when you hit a creature with an attack that deals Slashing damage, you can reduce the speed of the target by 10 feet until the start of your next turn. When you score a critical hit that deals Slashing damage, the target has disadvantage on attack rolls until the start of your next turn."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Speedy",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      { "abilities": ["dexterity", "constitution"], "minScore": 13 }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Speedy",
+        "description": "Your Speed increases by 10 feet. When you take the Dash action, Difficult Terrain doesn't cost you extra movement for the rest of the turn. Opportunity attacks have disadvantage against you.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "walking",
+            "operation": "add",
+            "value": 10
+          }
+        ]
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Telekinetic",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      {
+        "abilities": ["intelligence", "wisdom", "charisma"],
+        "minScore": 13
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Telekinetic Shove",
+        "actionType": "Bonus Action",
+        "description": "As a Bonus Action, you can telekinetically shove one creature you can see within 30 feet of you. The target must succeed on a Strength saving throw (DC 8 + your proficiency bonus + the modifier of the ability increased by this feat) or be moved 5 feet toward or away from you."
+      }
+    ]
+  },
+  {
+    "name": "Telepathic",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "abilityPrerequisites": [
+      {
+        "abilities": ["intelligence", "wisdom", "charisma"],
+        "minScore": 13
+      }
+    ],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Telepathic",
+        "description": "You can speak telepathically to any creature you can see within 60 feet of you. Your telepathic utterances are in a language you know, and the creature understands you only if it knows that language. Your communication doesn't give the creature the ability to respond telepathically."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "War Caster",
+    "edition": "2024",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "War Caster",
+        "description": "You have advantage on Constitution saving throws that you make to maintain concentration."
+      }
+    ],
+    "actions": []
+  }
+]

@@ -21,6 +21,7 @@ import type {
   Size,
   EquipmentType,
   TraitModification,
+  Movement,
 } from '../../models';
 import {
   getProficiencyBonusFromLevel,
@@ -706,14 +707,17 @@ function mergeActions(
  */
 function resolveDynamicValue(
   value: TraitModification['value'],
-  abilities: Record<AbilityName, number>
+  abilities: Record<AbilityName, number>,
+  proficiencyBonus = 0
 ): number {
-  if (
-    typeof value === 'object' &&
-    value !== null &&
-    value.type === 'abilityModifier'
-  ) {
-    return getAbilityModifier(abilities[value.ability]);
+  if (typeof value === 'object' && value !== null) {
+    if (value.type === 'abilityModifier') {
+      return getAbilityModifier(abilities[value.ability]);
+    }
+    if (value.type === 'proficiencyBonus') {
+      return proficiencyBonus;
+    }
+    return 0;
   }
   return typeof value === 'number' ? value : 0;
 }
@@ -729,7 +733,11 @@ function applyTraitModificationsToSavingThrows(
   const result = { ...savingThrowBonuses };
 
   for (const trait of traits) {
-    if (trait.source !== 'class' || !trait.modifies) continue;
+    if (
+      (trait.source !== 'class' && trait.source !== 'feat') ||
+      !trait.modifies
+    )
+      continue;
 
     for (const mod of trait.modifies) {
       if (mod.targetType !== 'savingThrow') continue;
@@ -759,7 +767,11 @@ function applyTraitModificationsToActions(
   // Collect all action-targeting modifications from class traits
   const mods: TraitModification[] = [];
   for (const trait of traits) {
-    if (trait.source !== 'class' || !trait.modifies) continue;
+    if (
+      (trait.source !== 'class' && trait.source !== 'feat') ||
+      !trait.modifies
+    )
+      continue;
     for (const mod of trait.modifies) {
       if (mod.targetType === 'action') {
         mods.push(mod);
@@ -787,6 +799,84 @@ function applyTraitModificationsToActions(
 
     return modified;
   });
+}
+
+const MOVEMENT_FIELDS = [
+  'walking',
+  'swimming',
+  'flying',
+  'climbing',
+  'burrowing',
+] as const;
+
+type MovementField = (typeof MOVEMENT_FIELDS)[number];
+
+/**
+ * Result of applying `targetType: 'druid'` trait modifications to the
+ * wildshaped stat block.
+ */
+interface DruidStatModifications {
+  movement: Movement;
+  armorClass: number;
+  passivePerception: number;
+  initiativeBonuses: number[];
+}
+
+/**
+ * Applies wildshape-active `targetType: 'druid'` modifications from feat (and
+ * class) traits to the assembled stat block: movement speeds, armor class,
+ * passive perception, and initiative bonuses.
+ */
+function applyTraitModificationsToDruidStats(
+  traits: Trait[],
+  movement: Movement,
+  armorClass: number,
+  passivePerception: number,
+  abilities: Record<AbilityName, number>,
+  proficiencyBonus: number
+): DruidStatModifications {
+  const result: DruidStatModifications = {
+    movement: { ...movement },
+    armorClass,
+    passivePerception,
+    initiativeBonuses: [],
+  };
+
+  for (const trait of traits) {
+    if (
+      (trait.source !== 'class' && trait.source !== 'feat') ||
+      !trait.modifies
+    )
+      continue;
+
+    for (const mod of trait.modifies) {
+      if (mod.targetType !== 'druid') continue;
+
+      const operation = mod.operation ?? 'replace';
+      const amount = resolveDynamicValue(
+        mod.value,
+        abilities,
+        proficiencyBonus
+      );
+
+      if ((MOVEMENT_FIELDS as readonly string[]).includes(mod.field)) {
+        const field = mod.field as MovementField;
+        const current = result.movement[field] ?? 0;
+        result.movement[field] =
+          operation === 'add' ? current + amount : amount;
+      } else if (mod.field === 'armorClass') {
+        result.armorClass =
+          operation === 'add' ? result.armorClass + amount : amount;
+      } else if (mod.field === 'passivePerception') {
+        result.passivePerception =
+          operation === 'add' ? result.passivePerception + amount : amount;
+      } else if (mod.field === 'initiative') {
+        result.initiativeBonuses.push(amount);
+      }
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -968,8 +1058,27 @@ export function calculateWildshapedDruid(
   // Apply wildshape-active trait modifications to actions
   const finalActions = applyTraitModificationsToActions(traits, actions);
 
-  // Calculate passive perception from merged skill bonuses
-  const passivePerception = 10 + skillBonuses['Perception'];
+  // Base combat stats from beast (2024 Moon druids can use 13 + Wisdom mod if higher)
+  const baseArmorClass =
+    druid.edition === '2024' && druid.druidCircle === 'Circle of the Moon'
+      ? Math.max(beast.armorClass, 13 + getAbilityModifier(druid.wisdom))
+      : beast.armorClass;
+
+  // Base passive perception from merged skill bonuses
+  const basePassivePerception = 10 + skillBonuses['Perception'];
+
+  // Apply wildshape-active trait modifications to movement, AC, passive
+  // perception, and initiative
+  const druidStatMods = applyTraitModificationsToDruidStats(
+    traits,
+    beast.movement,
+    baseArmorClass,
+    basePassivePerception,
+    hybridAbilities,
+    druidPB
+  );
+
+  const passivePerception = druidStatMods.passivePerception;
 
   // Build the wildshaped druid
   const wildshaped: WildshapedDruid = {
@@ -997,12 +1106,9 @@ export function calculateWildshapedDruid(
           : druid.druidLevel
         : 0,
 
-    // Combat stats from beast (2024 Moon druids can use 13 + Wisdom mod if higher)
-    armorClass:
-      druid.edition === '2024' && druid.druidCircle === 'Circle of the Moon'
-        ? Math.max(beast.armorClass, 13 + getAbilityModifier(druid.wisdom))
-        : beast.armorClass,
-    movement: beast.movement,
+    // Combat stats from beast, with feat/class modifications applied
+    armorClass: druidStatMods.armorClass,
+    movement: druidStatMods.movement,
     senses: beast.senses,
 
     // Perception from merged skills
@@ -1016,6 +1122,7 @@ export function calculateWildshapedDruid(
     savingThrowBonuses: finalSavingThrowBonuses,
     skillProficiencies,
     skillBonuses,
+    initiativeBonuses: druidStatMods.initiativeBonuses,
 
     // Merged traits and actions
     traits,

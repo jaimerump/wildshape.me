@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import traits2014 from '../data/class_traits_2014.json';
 import traits2024 from '../data/class_traits_2024.json';
 import {
+  AbilityName,
   ClassTrait,
   DnDClass,
   Edition,
@@ -12,6 +13,10 @@ import {
 } from '../models';
 import { useDruidStore } from '../store/useDruidStore';
 import { getActiveClassTraits } from '../utils/calculations/classFeatures';
+import {
+  getFeatTraits,
+  getSelectedQualifyingFeats,
+} from '../utils/calculations/feats';
 import { ChoiceDropdown } from './ChoiceDropdown';
 
 const FIELD_LABELS: Record<string, string> = {
@@ -22,13 +27,23 @@ const FIELD_LABELS: Record<string, string> = {
   flySpeed: 'Fly Speed',
   language: 'Language',
   bonus: 'Bonus',
+  walking: 'Walking Speed',
+  swimming: 'Swim Speed',
+  flying: 'Fly Speed',
+  climbing: 'Climb Speed',
+  burrowing: 'Burrow Speed',
+  armorClass: 'Armor Class',
+  passivePerception: 'Passive Perception',
+  initiative: 'Initiative',
 };
 
 function formatModValue(value: TraitModification['value']): string {
   if (typeof value === 'object' && value !== null) {
-    const dv = value;
+    if (value.type === 'proficiencyBonus') {
+      return 'proficiency bonus';
+    }
     const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-    return `${cap(dv.ability)} modifier`;
+    return `${cap(value.ability)} modifier`;
   }
   return String(value);
 }
@@ -51,6 +66,10 @@ const CLASS_DEFS: Record<Edition, DnDClass> = {
 };
 
 function TraitCard({ trait, divider }: { trait: Trait; divider: boolean }) {
+  const modifies =
+    trait.source === 'class' || trait.source === 'feat'
+      ? trait.modifies
+      : undefined;
   return (
     <View className={divider ? 'border-t border-gray-100 mt-3 pt-3' : ''}>
       <View className="flex-row items-baseline gap-2">
@@ -65,28 +84,29 @@ function TraitCard({ trait, divider }: { trait: Trait; divider: boolean }) {
             </Text>
           </>
         )}
+        {trait.source === 'feat' && (
+          <Text className="text-xs text-gray-500">Feat</Text>
+        )}
       </View>
       <Text className="text-sm text-gray-600 mt-1">{trait.description}</Text>
-      {trait.source === 'class' &&
-        trait.modifies &&
-        trait.modifies.length > 0 && (
-          <View className="mt-1">
-            <Text className="text-xs text-gray-400 italic">Modifies:</Text>
-            {trait.modifies.map((mod: TraitModification, i: number) => (
-              <Text key={i} className="text-xs text-gray-500 italic">
-                {mod.targetType === 'savingThrow'
-                  ? `${mod.targetName ?? ''} Saving Throw`
-                  : mod.targetName
-                    ? `${mod.targetName}`
-                    : ''}
-                {' — '}
-                {FIELD_LABELS[mod.field] ?? mod.field}:{' '}
-                {formatModValue(mod.value)}
-                {mod.onlyWhileWildshaped ? ' (while wildshaped)' : ''}
-              </Text>
-            ))}
-          </View>
-        )}
+      {modifies && modifies.length > 0 && (
+        <View className="mt-1">
+          <Text className="text-xs text-gray-400 italic">Modifies:</Text>
+          {modifies.map((mod: TraitModification, i: number) => (
+            <Text key={i} className="text-xs text-gray-500 italic">
+              {mod.targetType === 'savingThrow'
+                ? `${mod.targetName ?? ''} Saving Throw`
+                : mod.targetName
+                  ? `${mod.targetName}`
+                  : ''}
+              {' — '}
+              {FIELD_LABELS[mod.field] ?? mod.field}:{' '}
+              {formatModValue(mod.value)}
+              {mod.onlyWhileWildshaped ? ' (while wildshaped)' : ''}
+            </Text>
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -107,10 +127,29 @@ export function PassiveTraitsSection({ traits }: PassiveTraitsSectionProps) {
   const druidCircle = useDruidStore((s) => s.druidCircle);
   const traitChoices = useDruidStore((s) => s.traitChoices);
   const setTraitChoice = useDruidStore((s) => s.setTraitChoice);
+  const feats = useDruidStore((s) => s.feats);
+  const strength = useDruidStore((s) => s.strength);
+  const dexterity = useDruidStore((s) => s.dexterity);
+  const constitution = useDruidStore((s) => s.constitution);
+  const intelligence = useDruidStore((s) => s.intelligence);
+  const wisdom = useDruidStore((s) => s.wisdom);
+  const charisma = useDruidStore((s) => s.charisma);
 
-  const activeTraits: Trait[] =
-    traits ??
-    getActiveClassTraits(CLASS_DEFS[edition], druidLevel, druidCircle);
+  const abilities: Record<AbilityName, number> = {
+    strength,
+    dexterity,
+    constitution,
+    intelligence,
+    wisdom,
+    charisma,
+  };
+
+  const activeTraits: Trait[] = traits ?? [
+    ...getActiveClassTraits(CLASS_DEFS[edition], druidLevel, druidCircle),
+    ...getFeatTraits(
+      getSelectedQualifyingFeats(feats, edition, druidLevel, abilities)
+    ),
+  ];
 
   // Partition into ungrouped and grouped
   const ungrouped: Trait[] = [];

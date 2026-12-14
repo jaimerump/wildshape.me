@@ -140,10 +140,9 @@ export interface SpeciesTrait {
   description: string;
 }
 
-export interface DynamicValue {
-  type: 'abilityModifier';
-  ability: AbilityName;
-}
+export type DynamicValue =
+  | { type: 'abilityModifier'; ability: AbilityName }
+  | { type: 'proficiencyBonus' };
 
 export interface TraitModification {
   targetType: 'druid' | 'action' | 'trait' | 'savingThrow';
@@ -171,6 +170,7 @@ export interface FeatTrait {
   source: 'feat';
   name: string;
   description: string;
+  modifies?: TraitModification[];
 }
 
 export interface EquipmentTrait {
@@ -362,6 +362,9 @@ export interface WildshapedDruid extends Creature {
   savingThrowBonuses: Record<AbilityName, number>;
   skillBonuses: Record<string, number>;
 
+  // Flat bonuses to initiative granted by feats/class features (e.g. Alert)
+  initiativeBonuses?: number[];
+
   // Retained druid properties
   totalCharacterLevel: number;
   druidLevel: number;
@@ -389,4 +392,30 @@ export interface DnDClass {
   subclassUnlockLevel: number;
   traits: ClassTrait[];
   actions: ClassAction[];
+}
+
+/**
+ * An ability-score prerequisite for a feat. Satisfied if ANY of the listed
+ * abilities meets minScore (e.g. "Strength or Constitution 13+" is
+ * `{ abilities: ['strength', 'constitution'], minScore: 13 }`). A feat with
+ * multiple prerequisites requires all of them to be satisfied.
+ */
+export interface AbilityPrerequisite {
+  abilities: AbilityName[];
+  minScore: number;
+}
+
+/**
+ * A feat. Only the clauses that interact with Wild Shape are modeled:
+ * stat-modifying clauses live on feat traits' `modifies`, passive benefits
+ * usable in beast form are traits, and active abilities are actions.
+ */
+export interface Feat {
+  name: string;
+  edition: Edition;
+  /** Minimum druid level required to select this feat */
+  levelRequirement: number;
+  abilityPrerequisites?: AbilityPrerequisite[];
+  traits: FeatTrait[];
+  actions: FeatAction[];
 }

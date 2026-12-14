@@ -1,0 +1,427 @@
+[
+  {
+    "name": "Alert",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Alert",
+        "description": "You gain a +5 bonus to initiative. You can't be surprised while you are conscious. Other creatures don't gain advantage on attack rolls against you as a result of being unseen by you.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "initiative",
+            "operation": "add",
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Athlete",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Athlete",
+        "description": "When you are prone, standing up uses only 5 feet of your movement. Climbing doesn't cost you extra movement. You can make a running long jump or running high jump after moving only 5 feet on foot, rather than 10 feet."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Charger",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Charger",
+        "actionType": "Bonus Action",
+        "description": "Immediately after you take the Dash action on your turn and move at least 10 feet in a straight line, you can use a bonus action to make one melee attack or to shove a creature.",
+        "additionalEffects": "If you move at least 10 feet in a straight line toward the target before taking this bonus action, you either gain a +5 bonus to the attack's damage (if you chose to make a melee attack) or push the target up to 10 feet away from you (if you chose to shove it)."
+      }
+    ]
+  },
+  {
+    "name": "Crusher",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Crusher",
+        "description": "Once per turn, when you hit a creature with an attack that deals bludgeoning damage, you can move it 5 feet to an unoccupied space, provided the target is no more than one size larger than you. When you score a critical hit that deals bludgeoning damage, attack rolls against the target have advantage until the start of your next turn."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Dungeon Delver",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Dungeon Delver",
+        "description": "You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks made to detect the presence of secret doors. You have advantage on saving throws made to avoid or resist traps. You have resistance to the damage dealt by traps."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Ember of the Fire Giant",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Ember of the Fire Giant",
+        "description": "You have resistance to fire damage."
+      }
+    ],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Searing Ignition",
+        "actionType": "Action",
+        "description": "When you take the Attack action on your turn, you can replace one of your attacks with a burst of fiery embers. Each creature within 15 feet of you must make a Dexterity saving throw (DC 8 + your proficiency bonus + your Constitution modifier). On a failed save, a creature takes fire damage equal to 1d8 + your proficiency bonus and is blinded until the end of your next turn; on a successful save, it takes half as much damage and isn't blinded. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "damage": "1d8",
+        "damageType": "Fire"
+      }
+    ]
+  },
+  {
+    "name": "Fury of the Frost Giant",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Fury of the Frost Giant",
+        "description": "You have resistance to cold damage."
+      }
+    ],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Frigid Retaliation",
+        "actionType": "Reaction",
+        "description": "When a creature you can see within 30 feet of you hits you with an attack roll, you can use your reaction to force it to make a Constitution saving throw (DC 8 + your proficiency bonus + your Constitution modifier). On a failed save, it takes cold damage equal to 1d8 + your proficiency bonus, and its speed is reduced to 0 until the end of its next turn; on a successful save, it takes half as much damage. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "damage": "1d8",
+        "damageType": "Cold"
+      }
+    ]
+  },
+  {
+    "name": "Gift of the Chromatic Dragon",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Reactive Resistance",
+        "actionType": "Reaction",
+        "description": "When you take acid, cold, fire, lightning, or poison damage, you can use your reaction to gain resistance to that instance of damage, including against the triggering damage. You can use this reaction a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest."
+      }
+    ]
+  },
+  {
+    "name": "Gift of the Gem Dragon",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Telekinetic Reprisal",
+        "actionType": "Reaction",
+        "description": "When you take damage from a creature that is within 10 feet of you, you can use your reaction to emanate telekinetic energy. The creature that dealt the damage must make a Strength saving throw (DC 8 + your proficiency bonus + your highest mental ability modifier). On a failed save, it takes 2d8 force damage and is pushed up to 10 feet away from you; on a successful save, it takes half as much damage and isn't pushed. You can use this reaction a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "damage": "2d8",
+        "damageType": "Force"
+      }
+    ]
+  },
+  {
+    "name": "Gift of the Metallic Dragon",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Protective Wings",
+        "actionType": "Reaction",
+        "description": "You can manifest protective wings. When you or a creature you can see within 5 feet of you is hit by an attack roll, you can use your reaction to add your proficiency bonus to the target's AC against that attack, potentially causing the attack to miss. You can use this reaction a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest."
+      }
+    ]
+  },
+  {
+    "name": "Grappler",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "abilityPrerequisites": [{ "abilities": ["strength"], "minScore": 13 }],
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Grappler",
+        "description": "You have advantage on attack rolls against a creature you are grappling. You can use your action to try to pin a creature grappled by you. To do so, make another grapple check. If you succeed, you and the creature are both restrained until the grapple ends."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Guile of the Cloud Giant",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Cloudy Escape",
+        "actionType": "Reaction",
+        "description": "When a creature you can see hits you with an attack roll, you can use your reaction to gain resistance to that attack's damage, and then you teleport up to 30 feet to an unoccupied space you can see. You can use this reaction a number of times equal to half your proficiency bonus (rounded up), regaining all uses when you finish a long rest."
+      }
+    ]
+  },
+  {
+    "name": "Keenness of the Stone Giant",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Keenness of the Stone Giant",
+        "description": "You gain darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 60 feet."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Mage Slayer",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Mage Slayer",
+        "description": "When a creature within 5 feet of you casts a spell, you can use your reaction to make a melee attack against that creature. When you damage a creature that is concentrating on a spell, that creature has disadvantage on the saving throw it makes to maintain its concentration. You have advantage on saving throws against spells cast by creatures within 5 feet of you."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Mobile",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Mobile",
+        "description": "Your speed increases by 10 feet. When you use the Dash action, difficult terrain doesn't cost you extra movement on that turn. When you make a melee attack against a creature, you don't provoke opportunity attacks from that creature for the rest of the turn, whether you hit or not.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "walking",
+            "operation": "add",
+            "value": 10
+          }
+        ]
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Observant",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Observant",
+        "description": "You have a +5 bonus to your passive Wisdom (Perception) and passive Intelligence (Investigation) scores.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "passivePerception",
+            "operation": "add",
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Piercer",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Piercer",
+        "description": "Once per turn, when you hit a creature with an attack that deals piercing damage, you can reroll one of the attack's damage dice, and you must use the new roll. When you score a critical hit that deals piercing damage, you can roll one additional damage die when determining the extra piercing damage."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Poisoner",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Poisoner",
+        "description": "When you make a damage roll that deals poison damage, it ignores resistance to poison damage."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Resilient",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Resilient",
+        "description": "You gain proficiency in saving throws using one ability of your choice. (Set the corresponding saving throw proficiency in the Saving Throws section above.)"
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Sentinel",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Sentinel",
+        "description": "When you hit a creature with an opportunity attack, its speed becomes 0 for the rest of the turn. Creatures provoke opportunity attacks from you even if they take the Disengage action before leaving your reach. When a creature within 5 feet of you makes an attack against a target other than you, you can use your reaction to make a melee attack against the attacking creature."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Slasher",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Slasher",
+        "description": "Once per turn, when you hit a creature with an attack that deals slashing damage, you can reduce the speed of the target by 10 feet until the start of your next turn. When you score a critical hit that deals slashing damage, the target has disadvantage on attack rolls until the start of your next turn."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Soul of the Storm Giant",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Soul of the Storm Giant",
+        "description": "You have resistance to cold, fire, and lightning damage."
+      }
+    ],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Tempestuous Aura",
+        "actionType": "Bonus Action",
+        "description": "As a bonus action, you can surround yourself with a stormy aura for 1 minute. While the aura is active, any creature that makes an attack roll against you has disadvantage on that roll, and when a creature within 10 feet of you tries to move away from you, it must spend extra movement or be stopped. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest."
+      }
+    ]
+  },
+  {
+    "name": "Strike of the Giants",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Strike of the Giants",
+        "actionType": "Bonus Action",
+        "description": "As a bonus action, you imbue your attacks with giant magic. The next time you hit a creature with a melee attack within the next minute, the target takes extra damage of a type determined by the giant option you chose when you gained this feat (such as fire, cold, lightning, or thunder) and suffers an additional effect such as being pushed, frightened, or having its speed reduced. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest."
+      }
+    ]
+  },
+  {
+    "name": "Tavern Brawler",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Tavern Brawler",
+        "description": "When you hit a creature with an unarmed strike on your turn, you can use a bonus action to attempt to grapple the target."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Telekinetic",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Telekinetic Shove",
+        "actionType": "Bonus Action",
+        "description": "As a bonus action, you can telekinetically shove one creature you can see within 30 feet of you. The target must succeed on a Strength saving throw (DC 8 + your proficiency bonus + your highest mental ability modifier) or be moved 5 feet toward or away from you."
+      }
+    ]
+  },
+  {
+    "name": "Telepathic",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "Telepathic",
+        "description": "You can speak telepathically to any creature you can see within 60 feet of you. The creature understands you only if the two of you share a language. Your telepathic utterances are a whisper the creature can choose to ignore."
+      }
+    ],
+    "actions": []
+  },
+  {
+    "name": "Vigor of the Hill Giant",
+    "edition": "2014",
+    "levelRequirement": 4,
+    "traits": [],
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Bulwark",
+        "actionType": "Reaction",
+        "description": "When you fail a Strength or Dexterity saving throw, or when an effect would move you against your will or knock you prone, you can use your reaction to succeed on the save or to avoid being moved or knocked prone. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest."
+      }
+    ]
+  },
+  {
+    "name": "War Caster",
+    "edition": "2014",
+    "levelRequirement": 1,
+    "traits": [
+      {
+        "source": "feat",
+        "name": "War Caster",
+        "description": "You have advantage on Constitution saving throws that you make to maintain your concentration on a spell when you take damage."
+      }
+    ],
+    "actions": []
+  }
+]
