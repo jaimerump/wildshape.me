@@ -198,7 +198,15 @@
       {
         "source": "feat",
         "name": "Keenness of the Stone Giant",
-        "description": "You gain darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 60 feet."
+        "description": "You gain darkvision out to a range of 60 feet. If you already have darkvision, its range increases by 60 feet.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "darkvision",
+            "operation": "add",
+            "value": 60
+          }
+        ]
       }
     ],
     "actions": []

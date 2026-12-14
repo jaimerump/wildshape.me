@@ -2669,6 +2669,71 @@ describe('calculateWildshapedDruid', () => {
       expect(wildshaped.movement.walking).toBe(50);
     });
 
+    it('adds to the beast darkvision (Keenness of the Stone Giant)', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        druidLevel: 4,
+        traits: [
+          {
+            source: 'feat',
+            name: 'Keenness of the Stone Giant',
+            description: 'Darkvision 60, or +60 if you already have it.',
+            modifies: [
+              {
+                targetType: 'druid',
+                field: 'darkvision',
+                operation: 'add',
+                value: 60,
+              },
+            ],
+          },
+        ],
+      });
+      // createFullMockBeast defaults to darkvision 60
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      const wildshaped = calculateWildshapedDruid(druid, beast);
+
+      expect(wildshaped.senses.darkvision).toBe(120);
+    });
+
+    it('grants blindsight as a floor without lowering a higher beast value (Skulker)', () => {
+      const druid = createMockDruid({
+        edition: '2024',
+        druidLevel: 4,
+        traits: [
+          {
+            source: 'feat',
+            name: 'Skulker',
+            description: 'You have Blindsight 10.',
+            modifies: [
+              {
+                targetType: 'druid',
+                field: 'blindsight',
+                operation: 'max',
+                value: 10,
+              },
+            ],
+          },
+        ],
+      });
+
+      // Beast with no blindsight -> granted 10
+      const beastNoBlindsight = createFullMockBeast({ edition: '2024' });
+      expect(
+        calculateWildshapedDruid(druid, beastNoBlindsight).senses.blindsight
+      ).toBe(10);
+
+      // Beast with higher blindsight -> unchanged
+      const beastWithBlindsight = {
+        ...createFullMockBeast({ edition: '2024' }),
+        senses: { blindsight: 30 },
+      };
+      expect(
+        calculateWildshapedDruid(druid, beastWithBlindsight).senses.blindsight
+      ).toBe(30);
+    });
+
     it('collects a flat initiative bonus (Alert 2014)', () => {
       const druid = createMockDruid({
         edition: '2024',

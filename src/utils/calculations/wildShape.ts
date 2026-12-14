@@ -22,6 +22,7 @@ import type {
   EquipmentType,
   TraitModification,
   Movement,
+  Senses,
 } from '../../models';
 import {
   getProficiencyBonusFromLevel,
@@ -811,12 +812,37 @@ const MOVEMENT_FIELDS = [
 
 type MovementField = (typeof MOVEMENT_FIELDS)[number];
 
+const SENSE_FIELDS = [
+  'darkvision',
+  'blindsight',
+  'tremorsense',
+  'truesight',
+] as const;
+
+type SenseField = (typeof SENSE_FIELDS)[number];
+
+/**
+ * Combines a current numeric stat with a modification amount according to the
+ * operation. `max` keeps the higher of the two (used for senses that grant a
+ * floor, e.g. "you have Blindsight 10").
+ */
+function applyNumericOperation(
+  current: number,
+  amount: number,
+  operation: TraitModification['operation']
+): number {
+  if (operation === 'add') return current + amount;
+  if (operation === 'max') return Math.max(current, amount);
+  return amount;
+}
+
 /**
  * Result of applying `targetType: 'druid'` trait modifications to the
  * wildshaped stat block.
  */
 interface DruidStatModifications {
   movement: Movement;
+  senses: Senses;
   armorClass: number;
   passivePerception: number;
   initiativeBonuses: number[];
@@ -824,12 +850,13 @@ interface DruidStatModifications {
 
 /**
  * Applies wildshape-active `targetType: 'druid'` modifications from feat (and
- * class) traits to the assembled stat block: movement speeds, armor class,
- * passive perception, and initiative bonuses.
+ * class) traits to the assembled stat block: movement speeds, senses, armor
+ * class, passive perception, and initiative bonuses.
  */
 function applyTraitModificationsToDruidStats(
   traits: Trait[],
   movement: Movement,
+  senses: Senses,
   armorClass: number,
   passivePerception: number,
   abilities: Record<AbilityName, number>,
@@ -837,6 +864,7 @@ function applyTraitModificationsToDruidStats(
 ): DruidStatModifications {
   const result: DruidStatModifications = {
     movement: { ...movement },
+    senses: { ...senses },
     armorClass,
     passivePerception,
     initiativeBonuses: [],
@@ -861,15 +889,30 @@ function applyTraitModificationsToDruidStats(
 
       if ((MOVEMENT_FIELDS as readonly string[]).includes(mod.field)) {
         const field = mod.field as MovementField;
-        const current = result.movement[field] ?? 0;
-        result.movement[field] =
-          operation === 'add' ? current + amount : amount;
+        result.movement[field] = applyNumericOperation(
+          result.movement[field] ?? 0,
+          amount,
+          operation
+        );
+      } else if ((SENSE_FIELDS as readonly string[]).includes(mod.field)) {
+        const field = mod.field as SenseField;
+        result.senses[field] = applyNumericOperation(
+          result.senses[field] ?? 0,
+          amount,
+          operation
+        );
       } else if (mod.field === 'armorClass') {
-        result.armorClass =
-          operation === 'add' ? result.armorClass + amount : amount;
+        result.armorClass = applyNumericOperation(
+          result.armorClass,
+          amount,
+          operation
+        );
       } else if (mod.field === 'passivePerception') {
-        result.passivePerception =
-          operation === 'add' ? result.passivePerception + amount : amount;
+        result.passivePerception = applyNumericOperation(
+          result.passivePerception,
+          amount,
+          operation
+        );
       } else if (mod.field === 'initiative') {
         result.initiativeBonuses.push(amount);
       }
@@ -1067,11 +1110,12 @@ export function calculateWildshapedDruid(
   // Base passive perception from merged skill bonuses
   const basePassivePerception = 10 + skillBonuses['Perception'];
 
-  // Apply wildshape-active trait modifications to movement, AC, passive
-  // perception, and initiative
+  // Apply wildshape-active trait modifications to movement, senses, AC,
+  // passive perception, and initiative
   const druidStatMods = applyTraitModificationsToDruidStats(
     traits,
     beast.movement,
+    beast.senses,
     baseArmorClass,
     basePassivePerception,
     hybridAbilities,
@@ -1109,7 +1153,7 @@ export function calculateWildshapedDruid(
     // Combat stats from beast, with feat/class modifications applied
     armorClass: druidStatMods.armorClass,
     movement: druidStatMods.movement,
-    senses: beast.senses,
+    senses: druidStatMods.senses,
 
     // Perception from merged skills
     passivePerception,

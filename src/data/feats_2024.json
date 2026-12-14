@@ -255,7 +255,15 @@
       {
         "source": "feat",
         "name": "Skulker",
-        "description": "You have Blindsight with a range of 10 feet. You have advantage on any Dexterity (Stealth) check you make to Hide as a result of being lightly obscured. If you make an attack roll while hidden and the roll misses, making the attack doesn't reveal your location."
+        "description": "You have Blindsight with a range of 10 feet. You have advantage on any Dexterity (Stealth) check you make to Hide as a result of being lightly obscured. If you make an attack roll while hidden and the roll misses, making the attack doesn't reveal your location.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "blindsight",
+            "operation": "max",
+            "value": 10
+          }
+        ]
       }
     ],
     "actions": []

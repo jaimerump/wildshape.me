@@ -35,6 +35,10 @@ const FIELD_LABELS: Record<string, string> = {
   armorClass: 'Armor Class',
   passivePerception: 'Passive Perception',
   initiative: 'Initiative',
+  darkvision: 'Darkvision',
+  blindsight: 'Blindsight',
+  tremorsense: 'Tremorsense',
+  truesight: 'Truesight',
 };
 
 function formatModValue(value: TraitModification['value']): string {
