@@ -1,0 +1,4209 @@
+[
+  {
+    "name": "Allosaurus",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "lizard",
+    "strength": 19,
+    "dexterity": 13,
+    "constitution": 17,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 51,
+    "hitDice": "6d10+18",
+    "movement": {
+      "walking": 60
+    },
+    "senses": {},
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "2d10+4",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Claws",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Slashing damage. If the target is a Large or smaller creature and the allosaurus moved 30+ feet straight toward it immediately before the hit, the target has the Prone condition, and the allosaurus can make one Bite attack against it.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "1d8+4",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Ankylosaurus",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 3,
+    "bodyType": "lizard",
+    "strength": 19,
+    "dexterity": 11,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 15,
+    "hitPoints": 68,
+    "hitDice": "8d12+16",
+    "movement": {
+      "walking": 30
+    },
+    "senses": {},
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The ankylosaurus makes two Tail attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Tail",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 10,
+        "damage": "1d10+4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Ape",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.5,
+    "bodyType": "primate",
+    "strength": 16,
+    "dexterity": 14,
+    "constitution": 14,
+    "intelligence": 6,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 19,
+    "hitDice": "3d8+6",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {},
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "athletics",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The ape makes two Fist attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Fist",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d4+3",
+        "damageType": "Bludgeoning"
+      },
+      {
+        "name": "Rock",
+        "actionType": "Action",
+        "description": "Ranged Attack Roll: +5, range 25/50 ft. Hit: 10 (2d6 + 3) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Ranged",
+        "toHitBonus": 5,
+        "range": "25/50",
+        "damage": "2d6+3",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Archelon",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 4,
+    "bodyType": "lizard",
+    "strength": 18,
+    "dexterity": 16,
+    "constitution": 13,
+    "intelligence": 4,
+    "wisdom": 14,
+    "charisma": 6,
+    "armorClass": 17,
+    "hitPoints": 90,
+    "hitDice": "12d12+12",
+    "movement": {
+      "walking": 20,
+      "swimming": 80
+    },
+    "senses": {},
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The archelon can breathe air and water.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The archelon makes two Bite attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 14 (3d6 + 4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "3d6+4",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Baboon",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0,
+    "bodyType": "primate",
+    "strength": 8,
+    "dexterity": 14,
+    "constitution": 11,
+    "intelligence": 4,
+    "wisdom": 12,
+    "charisma": 6,
+    "armorClass": 12,
+    "hitPoints": 3,
+    "hitDice": "1d6+0",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {},
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The baboon has Advantage on an attack roll against a creature if at least one of the baboon’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 − 1) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 1,
+        "reach": 5,
+        "damage": "1d4-1",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Badger",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 10,
+    "dexterity": 11,
+    "constitution": 16,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 11,
+    "hitPoints": 5,
+    "hitDice": "1d4+3",
+    "movement": {
+      "walking": 20,
+      "burrowing": 5
+    },
+    "senses": {
+      "darkvision": 30
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Bat",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "bird",
+    "strength": 2,
+    "dexterity": 15,
+    "constitution": 8,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 4,
+    "armorClass": 12,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 5,
+      "flying": 30
+    },
+    "senses": {
+      "blindsight": 60
+    },
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Black Bear",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.5,
+    "bodyType": "quadruped",
+    "strength": 15,
+    "dexterity": 12,
+    "constitution": 14,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 11,
+    "hitPoints": 19,
+    "hitDice": "3d8+6",
+    "movement": {
+      "walking": 30,
+      "climbing": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The bear makes two Rend attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Rend",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d6+2",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Blood Hawk",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0.125,
+    "bodyType": "bird",
+    "strength": 6,
+    "dexterity": 14,
+    "constitution": 10,
+    "intelligence": 3,
+    "wisdom": 14,
+    "charisma": 5,
+    "armorClass": 12,
+    "hitPoints": 7,
+    "hitDice": "2d6+0",
+    "movement": {
+      "walking": 10,
+      "flying": 60
+    },
+    "senses": {},
+    "passivePerception": 16,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The hawk has Advantage on an attack roll against a creature if at least one of the hawk’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Beak",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage, or 6 (1d8 + 2) Piercing damage if the target is Bloodied.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Boar",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 13,
+    "dexterity": 11,
+    "constitution": 14,
+    "intelligence": 2,
+    "wisdom": 9,
+    "charisma": 5,
+    "armorClass": 11,
+    "hitPoints": 13,
+    "hitDice": "2d8+4",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 9,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Bloodied Fury",
+        "description": "While Bloodied, the boar has Advantage on attack rolls.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Gore",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Piercing damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5,
+        "damage": "1d6+1",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Brown Bear",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "quadruped",
+    "strength": 17,
+    "dexterity": 12,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 13,
+    "charisma": 7,
+    "armorClass": 11,
+    "hitPoints": 22,
+    "hitDice": "3d10+6",
+    "movement": {
+      "walking": 40,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The bear makes one Bite attack and one Claw attack.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d8+3",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Claw",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d4+3",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Camel",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.125,
+    "bodyType": "quadruped",
+    "strength": 15,
+    "dexterity": 8,
+    "constitution": 17,
+    "intelligence": 2,
+    "wisdom": 11,
+    "charisma": 5,
+    "armorClass": 10,
+    "hitPoints": 17,
+    "hitDice": "2d10+6",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["con"],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4+2",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Cat",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 3,
+    "dexterity": 15,
+    "constitution": 10,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 2,
+    "hitDice": "1d4+0",
+    "movement": {
+      "walking": 40,
+      "climbing": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["dex"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Jumper",
+        "description": "The cat’s jump distance is determined using its Dexterity rather than its Strength.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Scratch",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Constrictor Snake",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.25,
+    "bodyType": "snake",
+    "strength": 15,
+    "dexterity": 14,
+    "constitution": 12,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 13,
+    "hitPoints": 13,
+    "hitDice": "2d10+2",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "blindsight": 10
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d8+2",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Constrict",
+        "actionType": "Action",
+        "description": "Strength Saving Throw: DC 12, one Medium or smaller creature the snake can see within 5 feet. Failure: 7 (3d4) Bludgeoning damage, and the target has the Grappled condition (escape DC 12).",
+        "source": "species",
+        "damage": "3d4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Crab",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "insect",
+    "strength": 6,
+    "dexterity": 11,
+    "constitution": 12,
+    "intelligence": 1,
+    "wisdom": 8,
+    "charisma": 2,
+    "armorClass": 11,
+    "hitPoints": 3,
+    "hitDice": "1d4+1",
+    "movement": {
+      "walking": 20,
+      "swimming": 20
+    },
+    "senses": {
+      "blindsight": 30
+    },
+    "passivePerception": 9,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The crab can breathe air and water.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Claw",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Crocodile",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.5,
+    "bodyType": "lizard",
+    "strength": 15,
+    "dexterity": 10,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 5,
+    "armorClass": 12,
+    "hitPoints": 13,
+    "hitDice": "2d10+2",
+    "movement": {
+      "walking": 20,
+      "swimming": 30
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["con"],
+    "skillProficiencies": [
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The crocodile can hold its breath for 1 hour.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12). While Grappled, the target has the Restrained condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d8+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Deer",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 11,
+    "dexterity": 16,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 14,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 4,
+    "hitDice": "1d8+0",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 14,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Agile",
+        "description": "The deer doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ram",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5,
+        "damage": "1d4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Dire Wolf",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "quadruped",
+    "strength": 17,
+    "dexterity": 15,
+    "constitution": 15,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 14,
+    "hitPoints": 22,
+    "hitDice": "3d10+6",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The wolf has Advantage on an attack roll against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d10+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Draft Horse",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 18,
+    "dexterity": 10,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 11,
+    "charisma": 7,
+    "armorClass": 10,
+    "hitPoints": 15,
+    "hitDice": "2d10+4",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Hooves",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 6 (1d4 + 4) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "1d4+4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Eagle",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0,
+    "bodyType": "bird",
+    "strength": 6,
+    "dexterity": 15,
+    "constitution": 12,
+    "intelligence": 2,
+    "wisdom": 14,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 4,
+    "hitDice": "1d6+1",
+    "movement": {
+      "walking": 10,
+      "flying": 60
+    },
+    "senses": {},
+    "passivePerception": 16,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Talons",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 feet. Hit: 4 (1d4 + 2) Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "damage": "1d4+2",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Elephant",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 4,
+    "bodyType": "quadruped",
+    "strength": 22,
+    "dexterity": 9,
+    "constitution": 17,
+    "intelligence": 3,
+    "wisdom": 11,
+    "charisma": 6,
+    "armorClass": 12,
+    "hitPoints": 76,
+    "hitDice": "8d12+24",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The elephant makes two Gore attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Gore",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +8, reach 5 ft. Hit: 15 (2d8 + 6) Piercing damage. If the target is a Huge or smaller creature and the elephant moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 8,
+        "reach": 5,
+        "damage": "2d8+6",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Elk",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 16,
+    "dexterity": 10,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 6,
+    "armorClass": 10,
+    "hitPoints": 11,
+    "hitDice": "2d10+0",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Ram",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the elk moved 20+ feet straight toward it immediately before the hit, the target takes an extra 3 (1d6) Bludgeoning damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d6+3",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Frog",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "lizard",
+    "strength": 1,
+    "dexterity": 13,
+    "constitution": 8,
+    "intelligence": 1,
+    "wisdom": 8,
+    "charisma": 3,
+    "armorClass": 11,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 20,
+      "swimming": 20
+    },
+    "senses": {
+      "darkvision": 30
+    },
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The frog can breathe air and water.",
+        "source": "species"
+      },
+      {
+        "name": "Standing Leap",
+        "description": "The frog’s Long Jump is up to 10 feet and its High Jump is up to 5 feet with or without a running start.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5
+      }
+    ],
+    "jumpOverrides": {
+      "runningLongJump": 10,
+      "standingLongJump": 10,
+      "runningHighJump": 5,
+      "standingHighJump": 5
+    }
+  },
+  {
+    "name": "Giant Ape",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 7,
+    "bodyType": "primate",
+    "strength": 23,
+    "dexterity": 14,
+    "constitution": 18,
+    "intelligence": 5,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 168,
+    "hitDice": "16d12+64",
+    "movement": {
+      "walking": 40,
+      "climbing": 40
+    },
+    "senses": {},
+    "passivePerception": 14,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "athletics",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "survival",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The ape makes two Fist attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Fist",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +9, reach 10 ft. Hit: 22 (3d10 + 6) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 9,
+        "reach": 10,
+        "damage": "3d10+6",
+        "damageType": "Bludgeoning"
+      },
+      {
+        "name": "Boulder Toss",
+        "actionType": "Action",
+        "description": "The ape hurls a boulder at a point it can see within 90 feet. Dexterity Saving Throw: DC 17, each creature in a 5-foot-radius Sphere centered on that point. Failure: 24 (7d6) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition. Success: Half damage only.",
+        "source": "species",
+        "damage": "7d6",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Badger",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 13,
+    "dexterity": 10,
+    "constitution": 17,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 15,
+    "hitDice": "2d8+6",
+    "movement": {
+      "walking": 30,
+      "burrowing": 10
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 6 (2d4 + 1) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5,
+        "damage": "2d4+1",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Bat",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.25,
+    "bodyType": "bird",
+    "strength": 15,
+    "dexterity": 16,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 6,
+    "armorClass": 13,
+    "hitPoints": 22,
+    "hitDice": "4d10+0",
+    "movement": {
+      "walking": 10,
+      "flying": 60
+    },
+    "senses": {
+      "blindsight": 120
+    },
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d6+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Boar",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "quadruped",
+    "strength": 17,
+    "dexterity": 10,
+    "constitution": 16,
+    "intelligence": 2,
+    "wisdom": 7,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 42,
+    "hitDice": "5d10+15",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 8,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Bloodied Fury",
+        "description": "The boar has Advantage on melee attack rolls while it is Bloodied.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Gore",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage. If the target is a Large or smaller creature and the boar moved 20+ feet straight toward it immediately before the hit, the target takes an extra 7 (2d6) Piercing damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "2d6+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Centipede",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0.25,
+    "bodyType": "insect",
+    "strength": 5,
+    "dexterity": 14,
+    "constitution": 12,
+    "intelligence": 1,
+    "wisdom": 7,
+    "charisma": 3,
+    "armorClass": 14,
+    "hitPoints": 9,
+    "hitDice": "2d6+2",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {
+      "blindsight": 30
+    },
+    "passivePerception": 8,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage, and the target has the Poisoned condition until the start of the centipede’s next turn.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Constrictor Snake",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 2,
+    "bodyType": "snake",
+    "strength": 19,
+    "dexterity": 14,
+    "constitution": 12,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 12,
+    "hitPoints": 60,
+    "hitDice": "8d12+8",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "blindsight": 10
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The snake makes one Bite attack and uses Constrict.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 10,
+        "damage": "2d6+4",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Constrict",
+        "actionType": "Action",
+        "description": "Strength Saving Throw: DC 14, one Large or smaller creature the snake can see within 10 feet. Failure: 13 (2d8 + 4) Bludgeoning damage, and the target has the Grappled condition (escape DC 14).",
+        "source": "species",
+        "damage": "2d8+4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Crab",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.125,
+    "bodyType": "insect",
+    "strength": 13,
+    "dexterity": 13,
+    "constitution": 11,
+    "intelligence": 1,
+    "wisdom": 9,
+    "charisma": 3,
+    "armorClass": 15,
+    "hitPoints": 13,
+    "hitDice": "3d8+0",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "blindsight": 30
+    },
+    "passivePerception": 9,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The crab can breathe air and water.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Claw",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11) from one of two claws.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5,
+        "damage": "1d6+1",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Crocodile",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 5,
+    "bodyType": "lizard",
+    "strength": 21,
+    "dexterity": 9,
+    "constitution": 17,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 7,
+    "armorClass": 14,
+    "hitPoints": 85,
+    "hitDice": "9d12+27",
+    "movement": {
+      "walking": 30,
+      "swimming": 50
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The crocodile can hold its breath for 1 hour.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The crocodile makes one Bite attack and one Tail attack.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +8, reach 5 ft. Hit: 21 (3d10 + 5) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 15). While Grappled, the target has the Restrained condition and can’t be targeted by the crocodile’s Tail.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 8,
+        "reach": 5,
+        "damage": "3d10+5",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Tail",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 8,
+        "reach": 10,
+        "damage": "3d8+5",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Fire Beetle",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0,
+    "bodyType": "insect",
+    "strength": 8,
+    "dexterity": 10,
+    "constitution": 12,
+    "intelligence": 1,
+    "wisdom": 7,
+    "charisma": 3,
+    "armorClass": 13,
+    "hitPoints": 4,
+    "hitDice": "1d6+1",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {
+      "blindsight": 30
+    },
+    "passivePerception": 8,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Illumination",
+        "description": "The beetle sheds Bright Light in a 10-foot radius and Dim Light for an additional 10 feet.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +1, reach 5 ft. Hit: 1 Fire damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 1,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Giant Frog",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "lizard",
+    "strength": 12,
+    "dexterity": 13,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 11,
+    "hitPoints": 18,
+    "hitDice": "4d8+0",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "darkvision": 30
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The frog can breathe air and water.",
+        "source": "species"
+      },
+      {
+        "name": "Standing Leap",
+        "description": "The frog’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 11).",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5,
+        "damage": "1d6+2",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Swallow",
+        "actionType": "Action",
+        "description": "The frog swallows a Small or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the frog. While swallowing the target, the frog can’t use Bite, and if the frog dies, the swallowed target is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition. At the end of the frog’s next turn, the swallowed target takes 5 (2d4) Acid damage. If that damage doesn’t kill it, the frog disgorges it, causing it to exit Prone.",
+        "source": "species",
+        "damage": "2d4",
+        "damageType": "Acid"
+      }
+    ],
+    "jumpOverrides": {
+      "runningLongJump": 20,
+      "standingLongJump": 20,
+      "runningHighJump": 10,
+      "standingHighJump": 10
+    }
+  },
+  {
+    "name": "Giant Goat",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.5,
+    "bodyType": "quadruped",
+    "strength": 17,
+    "dexterity": 13,
+    "constitution": 12,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 6,
+    "armorClass": 11,
+    "hitPoints": 19,
+    "hitDice": "3d10+3",
+    "movement": {
+      "walking": 40,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Ram",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature and the goat moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d6+3",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Hyena",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "quadruped",
+    "strength": 16,
+    "dexterity": 14,
+    "constitution": 14,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 45,
+    "hitDice": "6d10+12",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "2d6+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Lizard",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.25,
+    "bodyType": "lizard",
+    "strength": 15,
+    "dexterity": 12,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 5,
+    "armorClass": 12,
+    "hitPoints": 19,
+    "hitDice": "3d10+3",
+    "movement": {
+      "walking": 40,
+      "climbing": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["dex"],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The lizard can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d8+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Octopus",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "octopus",
+    "strength": 17,
+    "dexterity": 13,
+    "constitution": 13,
+    "intelligence": 5,
+    "wisdom": 10,
+    "charisma": 4,
+    "armorClass": 11,
+    "hitPoints": 45,
+    "hitDice": "7d10+7",
+    "movement": {
+      "walking": 10,
+      "swimming": 60
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 14,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The octopus can breathe only underwater. It can hold its breath for 1 hour outside water.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Tentacles",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 10 ft. Hit: 10 (2d6 + 3) Bludgeoning damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 13) from all eight tentacles. While Grappled, the target has the Restrained condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 10,
+        "damage": "2d6+3",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Rat",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0.125,
+    "bodyType": "quadruped",
+    "strength": 7,
+    "dexterity": 16,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 4,
+    "armorClass": 13,
+    "hitPoints": 7,
+    "hitDice": "2d6+0",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["dex"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The rat has Advantage on an attack roll against a creature if at least one of the rat’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 feet. Hit: 5 (1d4 + 3) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "damage": "1d4+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Scorpion",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 3,
+    "bodyType": "insect",
+    "strength": 16,
+    "dexterity": 13,
+    "constitution": 15,
+    "intelligence": 1,
+    "wisdom": 9,
+    "charisma": 3,
+    "armorClass": 15,
+    "hitPoints": 52,
+    "hitDice": "7d10+14",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {
+      "blindsight": 60
+    },
+    "passivePerception": 9,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The scorpion makes two Claw attacks and one Sting attack.",
+        "source": "species"
+      },
+      {
+        "name": "Claw",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Bludgeoning damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 13) from one of two claws.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d6+3",
+        "damageType": "Bludgeoning"
+      },
+      {
+        "name": "Sting",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 11 (2d10) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d8+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Seahorse",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.5,
+    "bodyType": "fish",
+    "strength": 15,
+    "dexterity": 12,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 14,
+    "hitPoints": 16,
+    "hitDice": "3d10+0",
+    "movement": {
+      "walking": 5,
+      "swimming": 40
+    },
+    "senses": {},
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The seahorse can breathe only underwater.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Ram",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 9 (2d6 + 2) Bludgeoning damage, or 11 (2d8 + 2) Bludgeoning damage if the seahorse moved 20+ feet straight toward the target immediately before the hit.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "2d6+2",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Giant Shark",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 5,
+    "bodyType": "fish",
+    "strength": 23,
+    "dexterity": 11,
+    "constitution": 21,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 92,
+    "hitDice": "8d12+40",
+    "movement": {
+      "walking": 5,
+      "swimming": 60
+    },
+    "senses": {
+      "blindsight": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The shark can breathe only underwater.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The shark makes two Bite attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +9 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 22 (3d10 + 6) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 9,
+        "reach": 5,
+        "damage": "3d10+6",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Spider",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "insect",
+    "strength": 14,
+    "dexterity": 16,
+    "constitution": 12,
+    "intelligence": 2,
+    "wisdom": 11,
+    "charisma": 4,
+    "armorClass": 14,
+    "hitPoints": 26,
+    "hitDice": "4d10+4",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 14,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "source": "species"
+      },
+      {
+        "name": "Web Walker",
+        "description": "The spider ignores movement restrictions caused by webs, and it knows the location of any other creature in contact with the same web.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Piercing damage plus 7 (2d6) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d8+3",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Web",
+        "actionType": "Action",
+        "description": "Dexterity Saving Throw: DC 13, one creature the spider can see within 60 feet. Failure: The target has the Restrained condition until the web is destroyed (AC 10; HP 5; Vulnerability to Fire damage; Immunity to Poison and Psychic damage).",
+        "source": "species"
+      }
+    ]
+  },
+  {
+    "name": "Giant Toad",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "lizard",
+    "strength": 15,
+    "dexterity": 13,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 11,
+    "hitPoints": 39,
+    "hitDice": "6d10+6",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Amphibious",
+        "description": "The toad can breathe air and water.",
+        "source": "species"
+      },
+      {
+        "name": "Standing Leap",
+        "description": "The toad’s Long Jump is up to 20 feet and its High Jump is up to 10 feet with or without a running start.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage. If the target is a Medium or smaller creature, it has the Grappled condition (escape DC 12).",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d6+2",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Swallow",
+        "actionType": "Action",
+        "description": "The toad swallows a Medium or smaller target it is grappling. While swallowed, the target isn’t Grappled but has the Blinded and Restrained conditions, and it has Total Cover against attacks and other effects outside the toad. In addition, the target takes 10 (3d6) Acid damage at the end of each of the toad’s turns. The toad can have only one target swallowed at a time, and it can’t use Bite while it has a swallowed target. If the toad dies, a swallowed creature is no longer Restrained and can escape from the corpse using 5 feet of movement, exiting with the Prone condition.",
+        "source": "species",
+        "damage": "3d6",
+        "damageType": "Acid"
+      }
+    ],
+    "jumpOverrides": {
+      "runningLongJump": 20,
+      "standingLongJump": 20,
+      "runningHighJump": 10,
+      "standingHighJump": 10
+    }
+  },
+  {
+    "name": "Giant Venomous Snake",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "snake",
+    "strength": 10,
+    "dexterity": 18,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 14,
+    "hitPoints": 11,
+    "hitDice": "2d8+2",
+    "movement": {
+      "walking": 40,
+      "swimming": 40
+    },
+    "senses": {
+      "blindsight": 10
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 10 ft. Hit: 6 (1d4 + 4) Piercing damage plus 4 (1d8) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 10,
+        "damage": "1d4+4",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Wasp",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.5,
+    "bodyType": "insect",
+    "strength": 10,
+    "dexterity": 14,
+    "constitution": 10,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 13,
+    "hitPoints": 22,
+    "hitDice": "5d8+0",
+    "movement": {
+      "walking": 10,
+      "flying": 50
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Flyby",
+        "description": "The wasp doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Sting",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 5 (2d4) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d6+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Weasel",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.125,
+    "bodyType": "quadruped",
+    "strength": 11,
+    "dexterity": 17,
+    "constitution": 10,
+    "intelligence": 4,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 9,
+    "hitDice": "2d8+0",
+    "movement": {
+      "walking": 40,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "acrobatics",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d4+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Giant Wolf Spider",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "insect",
+    "strength": 12,
+    "dexterity": 16,
+    "constitution": 13,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 4,
+    "armorClass": 13,
+    "hitPoints": 11,
+    "hitDice": "2d8+2",
+    "movement": {
+      "walking": 40,
+      "climbing": 40
+    },
+    "senses": {
+      "darkvision": 60,
+      "blindsight": 10
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 5 (2d4) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d4+3",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Goat",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 11,
+    "dexterity": 10,
+    "constitution": 11,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 5,
+    "armorClass": 10,
+    "hitPoints": 4,
+    "hitDice": "1d8+0",
+    "movement": {
+      "walking": 40,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Ram",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Bludgeoning damage, or 2 (1d4) Bludgeoning damage if the goat moved 20+ feet straight toward the target immediately before the hit.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5,
+        "damage": "1d4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Hawk",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "bird",
+    "strength": 5,
+    "dexterity": 16,
+    "constitution": 8,
+    "intelligence": 2,
+    "wisdom": 14,
+    "charisma": 6,
+    "armorClass": 13,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 10,
+      "flying": 60
+    },
+    "senses": {},
+    "passivePerception": 16,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Talons",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 1 Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Hippopotamus",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 4,
+    "bodyType": "quadruped",
+    "strength": 21,
+    "dexterity": 7,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 4,
+    "armorClass": 14,
+    "hitPoints": 82,
+    "hitDice": "11d10+22",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {},
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The hippopotamus can hold its breath for 10 minutes.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The hippopotamus makes two Bite attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +7, reach 5 ft. Hit: 16 (2d10 + 5) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 7,
+        "reach": 5,
+        "damage": "2d10+5",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Hunter Shark",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "fish",
+    "strength": 18,
+    "dexterity": 14,
+    "constitution": 15,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 4,
+    "armorClass": 12,
+    "hitPoints": 45,
+    "hitDice": "6d10+12",
+    "movement": {
+      "walking": 5,
+      "swimming": 40
+    },
+    "senses": {
+      "blindsight": 60
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The shark can breathe only underwater.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 14 (3d6 + 4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "3d6+4",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Hyena",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 11,
+    "dexterity": 13,
+    "constitution": 12,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 11,
+    "hitPoints": 5,
+    "hitDice": "1d8+1",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The hyena has Advantage on an attack roll against a creature if at least one of the hyena’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 3 (1d6) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5,
+        "damage": "1d6",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Jackal",
+    "edition": "2024",
+    "size": "Small",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 8,
+    "dexterity": 15,
+    "constitution": 11,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 6,
+    "armorClass": 12,
+    "hitPoints": 3,
+    "hitDice": "1d6+0",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {
+      "darkvision": 90
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +1, reach 5 ft. Hit: 1 (1d4 – 1) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 1,
+        "reach": 5,
+        "damage": "1d4-1",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Killer Whale",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 3,
+    "bodyType": "fish",
+    "strength": 19,
+    "dexterity": 14,
+    "constitution": 13,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 90,
+    "hitDice": "12d12+12",
+    "movement": {
+      "walking": 5,
+      "swimming": 60
+    },
+    "senses": {
+      "blindsight": 120
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The whale can hold its breath for 30 minutes.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 21 (5d6 + 4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "5d6+4",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Lion",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "quadruped",
+    "strength": 17,
+    "dexterity": 15,
+    "constitution": 11,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 8,
+    "armorClass": 12,
+    "hitPoints": 22,
+    "hitDice": "4d10+0",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The lion has Advantage on an attack roll against a creature if at least one of the lion’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      },
+      {
+        "name": "Running Leap",
+        "description": "With a 10-foot running start, the lion can Long Jump up to 25 feet.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The lion makes two Rend attacks. It can replace one attack with a use of Roar.",
+        "source": "species"
+      },
+      {
+        "name": "Rend",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d8+3",
+        "damageType": "Slashing"
+      },
+      {
+        "name": "Roar",
+        "actionType": "Action",
+        "description": "Wisdom Saving Throw: DC 11, one creature within 15 feet. Failure: The target has the Frightened condition until the start of the lion’s next turn.",
+        "source": "species"
+      }
+    ],
+    "jumpOverrides": {
+      "runningLongJump": 25
+    }
+  },
+  {
+    "name": "Lizard",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "lizard",
+    "strength": 2,
+    "dexterity": 11,
+    "constitution": 10,
+    "intelligence": 1,
+    "wisdom": 8,
+    "charisma": 3,
+    "armorClass": 10,
+    "hitPoints": 2,
+    "hitDice": "1d4+0",
+    "movement": {
+      "walking": 20,
+      "climbing": 20
+    },
+    "senses": {
+      "darkvision": 30
+    },
+    "passivePerception": 9,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The lizard can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Mammoth",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 6,
+    "bodyType": "quadruped",
+    "strength": 24,
+    "dexterity": 9,
+    "constitution": 21,
+    "intelligence": 3,
+    "wisdom": 11,
+    "charisma": 6,
+    "armorClass": 13,
+    "hitPoints": 126,
+    "hitDice": "11d12+55",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str", "con"],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The mammoth makes two Gore attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Gore",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +10, reach 10 ft. Hit: 18 (2d10 + 7) Piercing damage. If the target is a Huge or smaller creature and the mammoth moved 20+ feet straight toward it immediately before the hit, the target has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 10,
+        "reach": 10,
+        "damage": "2d10+7",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Mastiff",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.125,
+    "bodyType": "quadruped",
+    "strength": 13,
+    "dexterity": 14,
+    "constitution": 12,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 5,
+    "hitDice": "1d8+1",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["wis"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5,
+        "damage": "1d6+1",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Mule",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.125,
+    "bodyType": "quadruped",
+    "strength": 14,
+    "dexterity": 10,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 5,
+    "armorClass": 10,
+    "hitPoints": 11,
+    "hitDice": "2d8+2",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Beast of Burden",
+        "description": "The mule counts as one size larger for the purpose of determining its carrying capacity.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Hooves",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4+2",
+        "damageType": "Bludgeoning"
+      }
+    ],
+    "carryingCapacitySize": "Large"
+  },
+  {
+    "name": "Owl",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "bird",
+    "strength": 3,
+    "dexterity": 13,
+    "constitution": 8,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 11,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 5,
+      "flying": 60
+    },
+    "senses": {
+      "darkvision": 120
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Flyby",
+        "description": "The owl doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Talons",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +3, reach 5 ft. Hit: 1 Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 3,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Panther",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 14,
+    "dexterity": 16,
+    "constitution": 10,
+    "intelligence": 3,
+    "wisdom": 14,
+    "charisma": 7,
+    "armorClass": 13,
+    "hitPoints": 13,
+    "hitDice": "3d8+0",
+    "movement": {
+      "walking": 50,
+      "climbing": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 14,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Rend",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d6+3",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Piranha",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "fish",
+    "strength": 2,
+    "dexterity": 16,
+    "constitution": 9,
+    "intelligence": 1,
+    "wisdom": 7,
+    "charisma": 2,
+    "armorClass": 13,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 5,
+      "swimming": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 8,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The piranha can breathe only underwater.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5 (with Advantage if the target doesn’t have all its Hit Points), reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Plesiosaurus",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "lizard",
+    "strength": 18,
+    "dexterity": 15,
+    "constitution": 16,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 68,
+    "hitDice": "8d10+24",
+    "movement": {
+      "walking": 20,
+      "swimming": 40
+    },
+    "senses": {},
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Hold Breath",
+        "description": "The plesiosaurus can hold its breath for 1 hour.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 10 ft. Hit: 11 (2d6 + 4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 10,
+        "damage": "2d6+4",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Polar Bear",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "quadruped",
+    "strength": 20,
+    "dexterity": 14,
+    "constitution": 16,
+    "intelligence": 2,
+    "wisdom": 13,
+    "charisma": 7,
+    "armorClass": 12,
+    "hitPoints": 42,
+    "hitDice": "5d10+15",
+    "movement": {
+      "walking": 40,
+      "swimming": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The bear makes two Rend attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Rend",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +7, reach 5 ft. Hit: 9 (1d8 + 5) Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 7,
+        "reach": 5,
+        "damage": "1d8+5",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Pony",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.125,
+    "bodyType": "quadruped",
+    "strength": 15,
+    "dexterity": 10,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 11,
+    "charisma": 7,
+    "armorClass": 10,
+    "hitPoints": 11,
+    "hitDice": "2d8+2",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str"],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Hooves",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4+2",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Pteranodon",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "bird",
+    "strength": 12,
+    "dexterity": 15,
+    "constitution": 10,
+    "intelligence": 2,
+    "wisdom": 9,
+    "charisma": 5,
+    "armorClass": 13,
+    "hitPoints": 13,
+    "hitDice": "3d8+0",
+    "movement": {
+      "walking": 10,
+      "flying": 60
+    },
+    "senses": {},
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Flyby",
+        "description": "The pteranodon doesn’t provoke an Opportunity Attack when it flies out of an enemy’s reach.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 6 (1d8 + 2) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d8+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Rat",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 2,
+    "dexterity": 11,
+    "constitution": 9,
+    "intelligence": 2,
+    "wisdom": 10,
+    "charisma": 4,
+    "armorClass": 10,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 20,
+      "climbing": 20
+    },
+    "senses": {
+      "darkvision": 30
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Agile",
+        "description": "The rat doesn’t provoke an Opportunity Attack when it moves out of an enemy’s reach.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Raven",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "bird",
+    "strength": 2,
+    "dexterity": 14,
+    "constitution": 10,
+    "intelligence": 5,
+    "wisdom": 13,
+    "charisma": 6,
+    "armorClass": 12,
+    "hitPoints": 2,
+    "hitDice": "1d4+0",
+    "movement": {
+      "walking": 10,
+      "flying": 50
+    },
+    "senses": {},
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Mimicry",
+        "description": "The raven can mimic simple sounds it has heard, such as a whisper or chitter. A hearer can discern the sounds are imitations with a successful DC 10 Wisdom (Insight) check.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Beak",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Reef Shark",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.5,
+    "bodyType": "fish",
+    "strength": 14,
+    "dexterity": 15,
+    "constitution": 13,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 4,
+    "armorClass": 12,
+    "hitPoints": 22,
+    "hitDice": "4d8+4",
+    "movement": {
+      "walking": 5,
+      "swimming": 30
+    },
+    "senses": {
+      "blindsight": 30
+    },
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The shark has Advantage on an attack roll against a creature if at least one of the shark’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      },
+      {
+        "name": "Water Breathing",
+        "description": "The shark can breathe only underwater.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "2d4+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Rhinoceros",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "quadruped",
+    "strength": 21,
+    "dexterity": 8,
+    "constitution": 15,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 6,
+    "armorClass": 13,
+    "hitPoints": 45,
+    "hitDice": "6d10+12",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {},
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Gore",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +7, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage. If target is a Large or smaller creature and the rhinoceros moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 7,
+        "reach": 5,
+        "damage": "2d8+5",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Riding Horse",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 16,
+    "dexterity": 13,
+    "constitution": 12,
+    "intelligence": 2,
+    "wisdom": 11,
+    "charisma": 7,
+    "armorClass": 11,
+    "hitPoints": 13,
+    "hitDice": "2d10+2",
+    "movement": {
+      "walking": 60
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Hooves",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "1d8+3",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Saber-Toothed Tiger",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 2,
+    "bodyType": "quadruped",
+    "strength": 18,
+    "dexterity": 17,
+    "constitution": 15,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 8,
+    "armorClass": 13,
+    "hitPoints": 52,
+    "hitDice": "7d10+14",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str", "dex"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Running Leap",
+        "description": "With a 10-foot running start, the tiger can Long Jump up to 25 feet.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The tiger makes two Rend attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Rend",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "2d6+4",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Scorpion",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "insect",
+    "strength": 2,
+    "dexterity": 11,
+    "constitution": 8,
+    "intelligence": 1,
+    "wisdom": 8,
+    "charisma": 2,
+    "armorClass": 11,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 10
+    },
+    "senses": {
+      "blindsight": 10
+    },
+    "passivePerception": 9,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Sting",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 1 Piercing damage plus 3 (1d6) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5,
+        "damage": "1d6",
+        "damageType": "Poison"
+      }
+    ]
+  },
+  {
+    "name": "Seahorse",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "fish",
+    "strength": 1,
+    "dexterity": 12,
+    "constitution": 8,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 2,
+    "armorClass": 12,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 5,
+      "swimming": 20
+    },
+    "senses": {},
+    "passivePerception": 12,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Water Breathing",
+        "description": "The seahorse can breathe only underwater.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bubble Dash",
+        "actionType": "Action",
+        "description": "While underwater, the seahorse moves up to its Swim Speed without provoking Opportunity Attacks.",
+        "source": "species"
+      }
+    ]
+  },
+  {
+    "name": "Spider",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "insect",
+    "strength": 2,
+    "dexterity": 14,
+    "constitution": 8,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 2,
+    "armorClass": 12,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 20,
+      "climbing": 20
+    },
+    "senses": {
+      "darkvision": 30
+    },
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Spider Climb",
+        "description": "The spider can climb difficult surfaces, including along ceilings, without needing to make an ability check.",
+        "source": "species"
+      },
+      {
+        "name": "Web Walker",
+        "description": "The spider ignores movement restrictions caused by webs, and the spider knows the location of any other creature in contact with the same web.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 1 Piercing damage plus 2 (1d4) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4",
+        "damageType": "Poison"
+      }
+    ]
+  },
+  {
+    "name": "Tiger",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 1,
+    "bodyType": "quadruped",
+    "strength": 17,
+    "dexterity": 16,
+    "constitution": 14,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 8,
+    "armorClass": 13,
+    "hitPoints": 30,
+    "hitDice": "4d10+8",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "expertise"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Rend",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 10 (2d6 + 3) Slashing damage. If the target is a Large or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5,
+        "damage": "2d6+3",
+        "damageType": "Slashing"
+      }
+    ]
+  },
+  {
+    "name": "Triceratops",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 5,
+    "bodyType": "lizard",
+    "strength": 22,
+    "dexterity": 9,
+    "constitution": 17,
+    "intelligence": 2,
+    "wisdom": 11,
+    "charisma": 5,
+    "armorClass": 14,
+    "hitPoints": 114,
+    "hitDice": "12d12+36",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {},
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The triceratops makes two Gore attacks.",
+        "source": "species"
+      },
+      {
+        "name": "Gore",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +9, reach 5 ft. Hit: 19 (2d12 + 6) Piercing damage. If the target is Huge or smaller and the triceratops moved 20+ feet straight toward it immediately before the hit, the target takes an extra 9 (2d8) Piercing damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 9,
+        "reach": 5,
+        "damage": "2d12+6",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Tyrannosaurus Rex",
+    "edition": "2024",
+    "size": "Huge",
+    "challengeRating": 8,
+    "bodyType": "lizard",
+    "strength": 25,
+    "dexterity": 10,
+    "constitution": 19,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 9,
+    "armorClass": 13,
+    "hitPoints": 136,
+    "hitDice": "13d12+52",
+    "movement": {
+      "walking": 50
+    },
+    "senses": {},
+    "passivePerception": 14,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["str", "wis"],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "actionType": "Action",
+        "description": "The tyrannosaurus makes one Bite attack and one Tail attack.",
+        "source": "species"
+      },
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +10, reach 10 ft. Hit: 33 (4d12 + 7) Piercing damage. If the target is a Large or smaller creature, it has the Grappled condition (escape DC 17). While Grappled, the target has the Restrained condition and can’t be targeted by the tyrannosaurus’s Tail.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 10,
+        "reach": 10,
+        "damage": "4d12+7",
+        "damageType": "Piercing"
+      },
+      {
+        "name": "Tail",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +10, reach 15 ft. Hit: 25 (4d8 + 7) Bludgeoning damage. If the target is a Huge or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 10,
+        "reach": 15,
+        "damage": "4d8+7",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Venomous Snake",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0.125,
+    "bodyType": "snake",
+    "strength": 2,
+    "dexterity": 15,
+    "constitution": 11,
+    "intelligence": 1,
+    "wisdom": 10,
+    "charisma": 3,
+    "armorClass": 12,
+    "hitPoints": 5,
+    "hitDice": "2d4+0",
+    "movement": {
+      "walking": 30,
+      "swimming": 30
+    },
+    "senses": {
+      "blindsight": 10
+    },
+    "passivePerception": 10,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage plus 3 (1d6) Poison damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d4+2",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Vulture",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0,
+    "bodyType": "bird",
+    "strength": 7,
+    "dexterity": 10,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 4,
+    "armorClass": 10,
+    "hitPoints": 5,
+    "hitDice": "1d8+1",
+    "movement": {
+      "walking": 10,
+      "flying": 50
+    },
+    "senses": {},
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The vulture has Advantage on an attack roll against a creature if at least one of the vulture’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Beak",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +2, reach 5 ft. Hit: 2 (1d4) Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 2,
+        "reach": 5,
+        "damage": "1d4",
+        "damageType": "Piercing"
+      }
+    ]
+  },
+  {
+    "name": "Warhorse",
+    "edition": "2024",
+    "size": "Large",
+    "challengeRating": 0.5,
+    "bodyType": "quadruped",
+    "strength": 18,
+    "dexterity": 12,
+    "constitution": 13,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 7,
+    "armorClass": 11,
+    "hitPoints": 19,
+    "hitDice": "3d10+3",
+    "movement": {
+      "walking": 60
+    },
+    "senses": {},
+    "passivePerception": 11,
+    "languages": ["None"],
+    "savingThrowProficiencies": ["wis"],
+    "skillProficiencies": [],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Hooves",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Bludgeoning damage. If the target is a Large or smaller creature and the horse moved 20+ feet straight toward it immediately before the hit, the target takes an extra 5 (2d4) Bludgeoning damage and has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 6,
+        "reach": 5,
+        "damage": "2d4+4",
+        "damageType": "Bludgeoning"
+      }
+    ]
+  },
+  {
+    "name": "Weasel",
+    "edition": "2024",
+    "size": "Tiny",
+    "challengeRating": 0,
+    "bodyType": "quadruped",
+    "strength": 3,
+    "dexterity": 16,
+    "constitution": 8,
+    "intelligence": 2,
+    "wisdom": 12,
+    "charisma": 3,
+    "armorClass": 13,
+    "hitPoints": 1,
+    "hitDice": "1d4-1",
+    "movement": {
+      "walking": 30,
+      "climbing": 30
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 13,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "acrobatics",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "perception",
+        "proficiencyLevel": "proficient"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +5, reach 5 ft. Hit: 1 Piercing damage.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 5,
+        "reach": 5
+      }
+    ]
+  },
+  {
+    "name": "Wolf",
+    "edition": "2024",
+    "size": "Medium",
+    "challengeRating": 0.25,
+    "bodyType": "quadruped",
+    "strength": 14,
+    "dexterity": 15,
+    "constitution": 12,
+    "intelligence": 3,
+    "wisdom": 12,
+    "charisma": 6,
+    "armorClass": 12,
+    "hitPoints": 11,
+    "hitDice": "2d8+2",
+    "movement": {
+      "walking": 40
+    },
+    "senses": {
+      "darkvision": 60
+    },
+    "passivePerception": 15,
+    "languages": ["None"],
+    "savingThrowProficiencies": [],
+    "skillProficiencies": [
+      {
+        "skill": "perception",
+        "proficiencyLevel": "expertise"
+      },
+      {
+        "skill": "stealth",
+        "proficiencyLevel": "proficient"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Pack Tactics",
+        "description": "The wolf has Advantage on attack rolls against a creature if at least one of the wolf’s allies is within 5 feet of the creature and the ally doesn’t have the Incapacitated condition.",
+        "source": "species"
+      }
+    ],
+    "actions": [
+      {
+        "name": "Bite",
+        "actionType": "Action",
+        "description": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage. If the target is a Medium or smaller creature, it has the Prone condition.",
+        "source": "species",
+        "attackType": "Melee",
+        "toHitBonus": 4,
+        "reach": 5,
+        "damage": "1d6+2",
+        "damageType": "Piercing"
+      }
+    ]
+  }
+]

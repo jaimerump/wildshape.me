@@ -5,6 +5,7 @@ import { BeastSelect } from '../components/BeastSelect';
 import { ClassActionsSection } from '../components/ClassActionsSection';
 import { PassiveTraitsSection } from '../components/PassiveTraitsSection';
 import beasts2014 from '../data/beasts_2014.json';
+import beasts2024 from '../data/beasts_2024.json';
 import elementals2014 from '../data/elementals_2014.json';
 import traits2014 from '../data/class_traits_2014.json';
 import traits2024 from '../data/class_traits_2024.json';
@@ -121,7 +122,9 @@ export function WildShapeScreen() {
 
   const [selectedBeast, setSelectedBeast] = useState<Beast | null>(null);
 
-  const allBeasts = beasts2014 as unknown as Beast[];
+  const allBeasts = (edition === '2024'
+    ? beasts2024
+    : beasts2014) as unknown as Beast[];
   const allElementals = elementals2014 as unknown as Beast[];
   const eligibleBeasts = [
     ...allBeasts.filter(

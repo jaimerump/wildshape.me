@@ -368,5 +368,45 @@
   {
     "name": "Wolf",
     "bodyType": "quadruped"
+  },
+  {
+    "name": "Allosaurus",
+    "bodyType": "lizard"
+  },
+  {
+    "name": "Ankylosaurus",
+    "bodyType": "lizard"
+  },
+  {
+    "name": "Archelon",
+    "bodyType": "lizard"
+  },
+  {
+    "name": "Giant Seahorse",
+    "bodyType": "fish"
+  },
+  {
+    "name": "Giant Venomous Snake",
+    "bodyType": "snake"
+  },
+  {
+    "name": "Hippopotamus",
+    "bodyType": "quadruped"
+  },
+  {
+    "name": "Piranha",
+    "bodyType": "fish"
+  },
+  {
+    "name": "Pteranodon",
+    "bodyType": "bird"
+  },
+  {
+    "name": "Seahorse",
+    "bodyType": "fish"
+  },
+  {
+    "name": "Venomous Snake",
+    "bodyType": "snake"
   }
 ]

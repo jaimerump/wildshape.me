@@ -7,6 +7,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import {
   Beast,
+  Edition,
   Size,
   AbilityName,
   Movement,
@@ -345,7 +346,10 @@ function parseHitDice(apiMonster: ApiMonster): string {
 /**
  * Transform API monster to Beast interface
  */
-function transformApiBeastToBeast(apiMonster: ApiMonster): Beast {
+function transformApiBeastToBeast(
+  apiMonster: ApiMonster,
+  edition: Edition
+): Beast {
   const abilityScores: Record<AbilityName, number> = {
     strength: apiMonster.strength,
     dexterity: apiMonster.dexterity,
@@ -368,7 +372,7 @@ function transformApiBeastToBeast(apiMonster: ApiMonster): Beast {
 
   const beast: Beast = {
     name: apiMonster.name,
-    edition: '2014',
+    edition,
     size: parseSize(apiMonster.size),
     challengeRating: apiMonster.challenge_rating,
     bodyType: 'unassigned',
@@ -440,9 +444,9 @@ async function fetchWithRetry(
 /**
  * Download all beasts from the API
  */
-async function downloadBeasts(): Promise<Beast[]> {
+async function downloadBeasts(edition: Edition): Promise<Beast[]> {
   const baseUrl = 'https://www.dnd5eapi.co';
-  const monstersUrl = `${baseUrl}/api/monsters`;
+  const monstersUrl = `${baseUrl}/api/${edition}/monsters`;
 
   console.log('Fetching monster list...');
   const listResponse = await fetchWithRetry(monstersUrl);
@@ -465,7 +469,7 @@ async function downloadBeasts(): Promise<Beast[]> {
 
       // Filter for beasts only
       if (apiMonster.type === 'beast') {
-        const beast = transformApiBeastToBeast(apiMonster);
+        const beast = transformApiBeastToBeast(apiMonster, edition);
         beasts.push(beast);
         console.log(`✓ ${beast.name} (CR ${beast.challengeRating})`);
       }
@@ -521,7 +525,7 @@ async function downloadElementals(): Promise<Beast[]> {
     const response = await fetchWithRetry(monsterUrl);
     const apiMonster = (await response.json()) as ApiMonster;
 
-    const elemental = transformApiBeastToBeast(apiMonster);
+    const elemental = transformApiBeastToBeast(apiMonster, '2014');
     elementals.push(elemental);
     console.log(`✓ ${elemental.name} (CR ${elemental.challengeRating})`);
 
@@ -570,9 +574,12 @@ async function main(): Promise<void> {
   try {
     console.log('Starting beast download from D&D 5e API...\n');
 
-    const outputPath = path.join(__dirname, '../data/beasts_2014.json');
-    const beasts = await downloadBeasts();
-    saveBeasts(beasts, outputPath);
+    for (const edition of ['2014', '2024'] as Edition[]) {
+      console.log(`\n=== Downloading ${edition} beasts ===`);
+      const outputPath = path.join(__dirname, `../data/beasts_${edition}.json`);
+      const beasts = await downloadBeasts(edition);
+      saveBeasts(beasts, outputPath);
+    }
 
     const elementalsOutputPath = path.join(
       __dirname,
