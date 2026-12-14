@@ -5,11 +5,13 @@
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 
 /**
- * Script to generate/update beast body types file from beasts_2014.json
+ * Script to generate/update beast body types file from the beast data files
  *
- * Reads all beasts from src/data/beasts_2014.json and merges with existing
- * src/data/beast_updates.json. Preserves existing entries as-is and only
- * adds new beasts with "unassigned" body type.
+ * Reads all beasts from src/data/beasts_2014.json and src/data/beasts_2024.json
+ * and merges with existing src/data/beast_updates.json. bodyType/overrides are
+ * edition-independent (keyed by beast name), so a single shared updates file
+ * covers both editions. Preserves existing entries as-is and only adds new
+ * beasts (from either edition) with "unassigned" body type.
  *
  * Usage: node src/datasource/beastBodyTypes.js
  */
@@ -18,16 +20,29 @@ const fs = require('fs');
 const path = require('path');
 
 // File paths
-const BEASTS_2014_PATH = path.join(__dirname, '../data/beasts_2014.json');
+const BEASTS_PATHS = [
+  path.join(__dirname, '../data/beasts_2014.json'),
+  path.join(__dirname, '../data/beasts_2024.json'),
+];
 const OUTPUT_PATH = path.join(__dirname, '../data/beast_updates.json');
 
 try {
-  // Read the beasts_2014.json file
-  console.log('Reading beasts from:', BEASTS_2014_PATH);
-  const beastsData = fs.readFileSync(BEASTS_2014_PATH, 'utf8');
-  const beasts = JSON.parse(beastsData);
+  // Read all beast data files and build a deduped, order-preserving list of
+  // beast names (2014 first, then any names only present in 2024).
+  const beastNames = [];
+  const seenNames = new Set();
+  for (const beastsPath of BEASTS_PATHS) {
+    console.log('Reading beasts from:', beastsPath);
+    const beasts = JSON.parse(fs.readFileSync(beastsPath, 'utf8'));
+    for (const beast of beasts) {
+      if (!seenNames.has(beast.name)) {
+        seenNames.add(beast.name);
+        beastNames.push(beast.name);
+      }
+    }
+  }
 
-  console.log(`Found ${beasts.length} beasts`);
+  console.log(`Found ${beastNames.length} unique beasts across editions`);
 
   // Try to read existing beast_updates.json file
   let existingBodyTypes = [];
@@ -48,10 +63,10 @@ try {
 
   // Merge: keep existing entries whole so hand-maintained fields beyond
   // bodyType survive, and add new beasts with "unassigned"
-  const beastBodyTypes = beasts.map(
-    (beast) =>
-      existingMap.get(beast.name) || {
-        name: beast.name,
+  const beastBodyTypes = beastNames.map(
+    (name) =>
+      existingMap.get(name) || {
+        name,
         bodyType: 'unassigned',
       }
   );
