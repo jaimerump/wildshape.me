@@ -30,7 +30,10 @@ import {
 } from '../utils/calculations/feats';
 import { getInitiativeBonus } from '../utils/calculations/initiative';
 import { getJumpDistances } from '../utils/calculations/jumping';
-import { getProficiencyBonusFromCR } from '../utils/calculations/proficiencyBonus';
+import {
+  getProficiencyBonusFromCR,
+  getProficiencyBonusFromLevel,
+} from '../utils/calculations/proficiencyBonus';
 import {
   calculateWildshapedDruid,
   canWildShapeFlying,
@@ -491,6 +494,17 @@ export function WildShapeScreen() {
             beastName={wildshaped.sourceBeast.name}
             wildshaped
             beastSpellsAvailable={beastSpellsAvailable}
+            abilityScores={{
+              strength: wildshaped.strength,
+              dexterity: wildshaped.dexterity,
+              constitution: wildshaped.constitution,
+              intelligence: wildshaped.intelligence,
+              wisdom: wildshaped.wisdom,
+              charisma: wildshaped.charisma,
+            }}
+            proficiencyBonus={getProficiencyBonusFromLevel(
+              wildshaped.totalCharacterLevel
+            )}
           />
         </View>
       )}

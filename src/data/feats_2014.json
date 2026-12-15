@@ -90,9 +90,10 @@
         "source": "feat",
         "name": "Searing Ignition",
         "actionType": "Action",
-        "description": "When you take the Attack action on your turn, you can replace one of your attacks with a burst of fiery embers. Each creature within 15 feet of you must make a Dexterity saving throw (DC 8 + your proficiency bonus + your Constitution modifier). On a failed save, a creature takes fire damage equal to 1d8 + your proficiency bonus and is blinded until the end of your next turn; on a successful save, it takes half as much damage and isn't blinded. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "description": "When you take the Attack action on your turn, you can replace one of your attacks with a burst of fiery embers. Each creature within 15 feet of you must make a Dexterity saving throw. On a failed save, a creature takes fire damage equal to 1d8 + your proficiency bonus and is blinded until the end of your next turn; on a successful save, it takes half as much damage and isn't blinded. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
         "damage": "1d8",
-        "damageType": "Fire"
+        "damageType": "Fire",
+        "saveDc": { "abilityOptions": ["constitution"] }
       }
     ]
   },
@@ -112,9 +113,10 @@
         "source": "feat",
         "name": "Frigid Retaliation",
         "actionType": "Reaction",
-        "description": "When a creature you can see within 30 feet of you hits you with an attack roll, you can use your reaction to force it to make a Constitution saving throw (DC 8 + your proficiency bonus + your Constitution modifier). On a failed save, it takes cold damage equal to 1d8 + your proficiency bonus, and its speed is reduced to 0 until the end of its next turn; on a successful save, it takes half as much damage. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "description": "When a creature you can see within 30 feet of you hits you with an attack roll, you can use your reaction to force it to make a Constitution saving throw. On a failed save, it takes cold damage equal to 1d8 + your proficiency bonus, and its speed is reduced to 0 until the end of its next turn; on a successful save, it takes half as much damage. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
         "damage": "1d8",
-        "damageType": "Cold"
+        "damageType": "Cold",
+        "saveDc": { "abilityOptions": ["constitution"] }
       }
     ]
   },
@@ -142,9 +144,12 @@
         "source": "feat",
         "name": "Telekinetic Reprisal",
         "actionType": "Reaction",
-        "description": "When you take damage from a creature that is within 10 feet of you, you can use your reaction to emanate telekinetic energy. The creature that dealt the damage must make a Strength saving throw (DC 8 + your proficiency bonus + your highest mental ability modifier). On a failed save, it takes 2d8 force damage and is pushed up to 10 feet away from you; on a successful save, it takes half as much damage and isn't pushed. You can use this reaction a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "description": "When you take damage from a creature that is within 10 feet of you, you can use your reaction to emanate telekinetic energy. The creature that dealt the damage must make a Strength saving throw. On a failed save, it takes 2d8 force damage and is pushed up to 10 feet away from you; on a successful save, it takes half as much damage and isn't pushed. You can use this reaction a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
         "damage": "2d8",
-        "damageType": "Force"
+        "damageType": "Force",
+        "saveDc": {
+          "abilityOptions": ["intelligence", "wisdom", "charisma"]
+        }
       }
     ]
   },
@@ -209,7 +214,19 @@
         ]
       }
     ],
-    "actions": []
+    "actions": [
+      {
+        "source": "feat",
+        "name": "Stone Throw",
+        "actionType": "Bonus Action",
+        "description": "As a bonus action, you can hurl a rock at a target within 60 feet. On a hit, the target takes 1d10 force damage and must succeed on a Strength saving throw or be knocked prone. You can use this a number of times equal to your proficiency bonus, regaining all uses when you finish a long rest.",
+        "attackType": "Ranged",
+        "range": "60 ft",
+        "damage": "1d10",
+        "damageType": "Force",
+        "saveDc": { "abilityOptions": ["constitution"] }
+      }
+    ]
   },
   {
     "name": "Mage Slayer",
@@ -388,7 +405,10 @@
         "source": "feat",
         "name": "Telekinetic Shove",
         "actionType": "Bonus Action",
-        "description": "As a bonus action, you can telekinetically shove one creature you can see within 30 feet of you. The target must succeed on a Strength saving throw (DC 8 + your proficiency bonus + your highest mental ability modifier) or be moved 5 feet toward or away from you."
+        "description": "As a bonus action, you can telekinetically shove one creature you can see within 30 feet of you. The target must succeed on a Strength saving throw or be moved 5 feet toward or away from you.",
+        "saveDc": {
+          "abilityOptions": ["intelligence", "wisdom", "charisma"]
+        }
       }
     ]
   },

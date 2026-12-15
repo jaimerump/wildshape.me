@@ -12,7 +12,11 @@ import {
 } from '../models';
 import { useDruidStore } from '../store/useDruidStore';
 import { getActiveClassActions } from '../utils/calculations/classFeatures';
-import { getSelectedQualifyingFeats } from '../utils/calculations/feats';
+import {
+  getFeatSaveDc,
+  getSelectedQualifyingFeats,
+} from '../utils/calculations/feats';
+import { getProficiencyBonusFromLevel } from '../utils/calculations/proficiencyBonus';
 import { filterActionsForWildshape } from '../utils/calculations/wildshapeRelevance';
 
 interface DisplayAction {
@@ -30,6 +34,7 @@ interface DisplayAction {
   alternativeDamageTypes?: string[];
   description: string;
   additionalEffects?: string;
+  saveDc?: number;
 }
 
 interface Props {
@@ -39,6 +44,14 @@ interface Props {
   wildshaped?: boolean;
   /** Whether the druid has the Beast Spells feature (only used when wildshaped). */
   beastSpellsAvailable?: boolean;
+  /**
+   * Ability scores used to compute feat save DCs. Defaults to the druid's own
+   * scores; the Wild Shape screen passes the hybrid (beast physical / druid
+   * mental) scores so e.g. a Constitution-based DC uses the beast's score.
+   */
+  abilityScores?: Record<AbilityName, number>;
+  /** Proficiency bonus used to compute feat save DCs. Defaults to the druid's. */
+  proficiencyBonus?: number;
 }
 
 const CLASS_DEFS: Record<Edition, DnDClass> = {
@@ -63,6 +76,8 @@ export function ClassActionsSection({
   beastName,
   wildshaped = false,
   beastSpellsAvailable = false,
+  abilityScores,
+  proficiencyBonus,
 }: Props) {
   const edition = useDruidStore((s) => s.edition);
   const druidLevel = useDruidStore((s) => s.druidLevel);
@@ -99,6 +114,12 @@ export function ClassActionsSection({
     druidLevel,
     abilities
   );
+
+  // Ability scores and proficiency bonus used to compute feat save DCs. While
+  // wildshaped the caller passes the hybrid scores and retained PB.
+  const dcAbilities = abilityScores ?? abilities;
+  const dcProficiencyBonus =
+    proficiencyBonus ?? getProficiencyBonusFromLevel(druidLevel);
 
   const allActions: DisplayAction[] = [
     ...visibleClassActions.map((a) => ({
@@ -148,6 +169,9 @@ export function ClassActionsSection({
         alternativeDamageTypes: a.alternativeDamageTypes,
         description: a.description,
         additionalEffects: a.additionalEffects,
+        saveDc: a.saveDc
+          ? getFeatSaveDc(a.saveDc, dcAbilities, dcProficiencyBonus)
+          : undefined,
       }))
     ),
   ];
@@ -186,7 +210,8 @@ export function ClassActionsSection({
             action.range ||
             action.targets != null ||
             action.damage ||
-            action.damageType) && (
+            action.damageType ||
+            action.saveDc != null) && (
             <View className="flex-row items-center gap-2 flex-wrap mt-1">
               {action.attackType && (
                 <Text className="text-xs text-orange-700">
@@ -220,6 +245,11 @@ export function ClassActionsSection({
                   {action.damageType && action.alternativeDamageTypes?.length
                     ? ` or ${action.alternativeDamageTypes.join(' or ')}`
                     : ''}
+                </Text>
+              )}
+              {action.saveDc != null && (
+                <Text className="text-xs text-gray-500">
+                  Save DC {action.saveDc}
                 </Text>
               )}
             </View>

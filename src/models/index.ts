@@ -185,6 +185,16 @@ export type Trait = SpeciesTrait | ClassTrait | FeatTrait | EquipmentTrait;
 /**
  * Base properties shared by all action variants
  */
+/**
+ * A saving throw DC set by a creature's own ability. The DC is
+ * `8 + proficiency bonus + the highest modifier among abilityOptions`.
+ * Multiple options model feats that let the user pick which ability sets the DC
+ * (e.g. the telekinetic feats use the highest of Int/Wis/Cha).
+ */
+export interface SaveDc {
+  abilityOptions: AbilityName[];
+}
+
 interface BaseAction {
   name: string;
   actionType: ActionType;
@@ -198,6 +208,7 @@ interface BaseAction {
   damageType?: string;
   alternativeDamageTypes?: string[];
   additionalEffects?: string;
+  saveDc?: SaveDc;
 }
 
 /**

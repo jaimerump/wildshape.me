@@ -3,6 +3,7 @@ import { describe, it, expect } from '@jest/globals';
 import type { AbilityName, Feat } from '../../../models';
 import {
   getFeatActions,
+  getFeatSaveDc,
   getFeatTraits,
   getFeatsForEdition,
   getQualifyingFeats,
@@ -152,6 +153,43 @@ describe('feat flattening helpers', () => {
   });
 });
 
+describe('getFeatSaveDc', () => {
+  it('computes 8 + proficiency bonus + the single governing ability modifier', () => {
+    // Constitution 16 (+3), proficiency bonus +3 -> 8 + 3 + 3 = 14
+    const dc = getFeatSaveDc(
+      { abilityOptions: ['constitution'] },
+      abilities({ constitution: 16 }),
+      3
+    );
+    expect(dc).toBe(14);
+  });
+
+  it('uses the highest modifier among several governing abilities', () => {
+    // Int 10 (+0), Wis 14 (+2), Cha 18 (+4), proficiency bonus +2 -> 8 + 2 + 4 = 14
+    const dc = getFeatSaveDc(
+      { abilityOptions: ['intelligence', 'wisdom', 'charisma'] },
+      abilities({ intelligence: 10, wisdom: 14, charisma: 18 }),
+      2
+    );
+    expect(dc).toBe(14);
+  });
+
+  it('reflects the ability scores passed in (e.g. beast Constitution while wildshaped)', () => {
+    const base = getFeatSaveDc(
+      { abilityOptions: ['constitution'] },
+      abilities({ constitution: 12 }),
+      3
+    );
+    const wildshaped = getFeatSaveDc(
+      { abilityOptions: ['constitution'] },
+      abilities({ constitution: 18 }),
+      3
+    );
+    expect(base).toBe(12); // 8 + 3 + 1
+    expect(wildshaped).toBe(15); // 8 + 3 + 4
+  });
+});
+
 describe('authored feat data', () => {
   it('parses every feat in both editions through the qualification path', () => {
     for (const edition of ['2014', '2024'] as const) {
@@ -164,6 +202,27 @@ describe('authored feat data', () => {
         expect(feat.traits.length + feat.actions.length).toBeGreaterThan(0);
         // Should not throw
         qualifiesForFeat(feat, 20, abilities({ strength: 20 }));
+      }
+    }
+  });
+
+  it('gives every feat action that imposes a saving throw a structured saveDc', () => {
+    // Matches an action that forces a target to roll a save (so it sets a DC),
+    // e.g. "must make a Dexterity saving throw" / "to make a Constitution
+    // saving throw" / "must succeed on a Strength saving throw". Deliberately
+    // excludes actions that reference the druid's own save (e.g. Bulwark's
+    // "when you fail a Strength or Dexterity saving throw").
+    const imposesSave = /\b(make|succeed on)\b[^.]*saving throw/i;
+    for (const edition of ['2014', '2024'] as const) {
+      for (const feat of getFeatsForEdition(edition)) {
+        for (const action of feat.actions) {
+          if (imposesSave.test(action.description)) {
+            expect(action.saveDc).toBeDefined();
+            expect(action.saveDc!.abilityOptions.length).toBeGreaterThan(0);
+          }
+          // No action should still embed the raw DC formula
+          expect(action.description).not.toMatch(/DC 8 \+/);
+        }
       }
     }
   });

@@ -13,9 +13,11 @@ import type {
   Feat,
   FeatAction,
   FeatTrait,
+  SaveDc,
 } from '../../models';
 import feats2014 from '../../data/feats_2014.json';
 import feats2024 from '../../data/feats_2024.json';
+import { getAbilityModifier } from './abilityScores';
 
 const FEATS_BY_EDITION: Record<Edition, Feat[]> = {
   '2014': feats2014 as Feat[],
@@ -96,4 +98,24 @@ export function getFeatTraits(feats: Feat[]): FeatTrait[] {
  */
 export function getFeatActions(feats: Feat[]): FeatAction[] {
   return feats.flatMap((feat) => feat.actions);
+}
+
+/**
+ * Calculates a feat ability's saving throw DC:
+ * `8 + proficiency bonus + the highest modifier among the governing abilities`.
+ *
+ * While wildshaped, pass the hybrid ability scores (beast physical, druid
+ * mental) so e.g. a Constitution-based DC uses the beast's Constitution.
+ */
+export function getFeatSaveDc(
+  saveDc: SaveDc,
+  abilities: Record<AbilityName, number>,
+  proficiencyBonus: number
+): number {
+  const bestModifier = Math.max(
+    ...saveDc.abilityOptions.map((ability) =>
+      getAbilityModifier(abilities[ability])
+    )
+  );
+  return 8 + proficiencyBonus + bestModifier;
 }

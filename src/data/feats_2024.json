@@ -324,7 +324,10 @@
         "source": "feat",
         "name": "Telekinetic Shove",
         "actionType": "Bonus Action",
-        "description": "As a Bonus Action, you can telekinetically shove one creature you can see within 30 feet of you. The target must succeed on a Strength saving throw (DC 8 + your proficiency bonus + the modifier of the ability increased by this feat) or be moved 5 feet toward or away from you."
+        "description": "As a Bonus Action, you can telekinetically shove one creature you can see within 30 feet of you. The target must succeed on a Strength saving throw or be moved 5 feet toward or away from you.",
+        "saveDc": {
+          "abilityOptions": ["intelligence", "wisdom", "charisma"]
+        }
       }
     ]
   },
