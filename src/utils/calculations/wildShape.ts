@@ -21,6 +21,8 @@ import type {
   Size,
   EquipmentType,
   TraitModification,
+  Movement,
+  Senses,
 } from '../../models';
 import {
   getProficiencyBonusFromLevel,
@@ -706,14 +708,17 @@ function mergeActions(
  */
 function resolveDynamicValue(
   value: TraitModification['value'],
-  abilities: Record<AbilityName, number>
+  abilities: Record<AbilityName, number>,
+  proficiencyBonus = 0
 ): number {
-  if (
-    typeof value === 'object' &&
-    value !== null &&
-    value.type === 'abilityModifier'
-  ) {
-    return getAbilityModifier(abilities[value.ability]);
+  if (typeof value === 'object' && value !== null) {
+    if (value.type === 'abilityModifier') {
+      return getAbilityModifier(abilities[value.ability]);
+    }
+    if (value.type === 'proficiencyBonus') {
+      return proficiencyBonus;
+    }
+    return 0;
   }
   return typeof value === 'number' ? value : 0;
 }
@@ -729,7 +734,11 @@ function applyTraitModificationsToSavingThrows(
   const result = { ...savingThrowBonuses };
 
   for (const trait of traits) {
-    if (trait.source !== 'class' || !trait.modifies) continue;
+    if (
+      (trait.source !== 'class' && trait.source !== 'feat') ||
+      !trait.modifies
+    )
+      continue;
 
     for (const mod of trait.modifies) {
       if (mod.targetType !== 'savingThrow') continue;
@@ -759,7 +768,11 @@ function applyTraitModificationsToActions(
   // Collect all action-targeting modifications from class traits
   const mods: TraitModification[] = [];
   for (const trait of traits) {
-    if (trait.source !== 'class' || !trait.modifies) continue;
+    if (
+      (trait.source !== 'class' && trait.source !== 'feat') ||
+      !trait.modifies
+    )
+      continue;
     for (const mod of trait.modifies) {
       if (mod.targetType === 'action') {
         mods.push(mod);
@@ -787,6 +800,126 @@ function applyTraitModificationsToActions(
 
     return modified;
   });
+}
+
+const MOVEMENT_FIELDS = [
+  'walking',
+  'swimming',
+  'flying',
+  'climbing',
+  'burrowing',
+] as const;
+
+type MovementField = (typeof MOVEMENT_FIELDS)[number];
+
+const SENSE_FIELDS = [
+  'darkvision',
+  'blindsight',
+  'tremorsense',
+  'truesight',
+] as const;
+
+type SenseField = (typeof SENSE_FIELDS)[number];
+
+/**
+ * Combines a current numeric stat with a modification amount according to the
+ * operation. `max` keeps the higher of the two (used for senses that grant a
+ * floor, e.g. "you have Blindsight 10").
+ */
+function applyNumericOperation(
+  current: number,
+  amount: number,
+  operation: TraitModification['operation']
+): number {
+  if (operation === 'add') return current + amount;
+  if (operation === 'max') return Math.max(current, amount);
+  return amount;
+}
+
+/**
+ * Result of applying `targetType: 'druid'` trait modifications to the
+ * wildshaped stat block.
+ */
+interface DruidStatModifications {
+  movement: Movement;
+  senses: Senses;
+  armorClass: number;
+  passivePerception: number;
+  initiativeBonuses: number[];
+}
+
+/**
+ * Applies wildshape-active `targetType: 'druid'` modifications from feat (and
+ * class) traits to the assembled stat block: movement speeds, senses, armor
+ * class, passive perception, and initiative bonuses.
+ */
+function applyTraitModificationsToDruidStats(
+  traits: Trait[],
+  movement: Movement,
+  senses: Senses,
+  armorClass: number,
+  passivePerception: number,
+  abilities: Record<AbilityName, number>,
+  proficiencyBonus: number
+): DruidStatModifications {
+  const result: DruidStatModifications = {
+    movement: { ...movement },
+    senses: { ...senses },
+    armorClass,
+    passivePerception,
+    initiativeBonuses: [],
+  };
+
+  for (const trait of traits) {
+    if (
+      (trait.source !== 'class' && trait.source !== 'feat') ||
+      !trait.modifies
+    )
+      continue;
+
+    for (const mod of trait.modifies) {
+      if (mod.targetType !== 'druid') continue;
+
+      const operation = mod.operation ?? 'replace';
+      const amount = resolveDynamicValue(
+        mod.value,
+        abilities,
+        proficiencyBonus
+      );
+
+      if ((MOVEMENT_FIELDS as readonly string[]).includes(mod.field)) {
+        const field = mod.field as MovementField;
+        result.movement[field] = applyNumericOperation(
+          result.movement[field] ?? 0,
+          amount,
+          operation
+        );
+      } else if ((SENSE_FIELDS as readonly string[]).includes(mod.field)) {
+        const field = mod.field as SenseField;
+        result.senses[field] = applyNumericOperation(
+          result.senses[field] ?? 0,
+          amount,
+          operation
+        );
+      } else if (mod.field === 'armorClass') {
+        result.armorClass = applyNumericOperation(
+          result.armorClass,
+          amount,
+          operation
+        );
+      } else if (mod.field === 'passivePerception') {
+        result.passivePerception = applyNumericOperation(
+          result.passivePerception,
+          amount,
+          operation
+        );
+      } else if (mod.field === 'initiative') {
+        result.initiativeBonuses.push(amount);
+      }
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -968,8 +1101,28 @@ export function calculateWildshapedDruid(
   // Apply wildshape-active trait modifications to actions
   const finalActions = applyTraitModificationsToActions(traits, actions);
 
-  // Calculate passive perception from merged skill bonuses
-  const passivePerception = 10 + skillBonuses['Perception'];
+  // Base combat stats from beast (2024 Moon druids can use 13 + Wisdom mod if higher)
+  const baseArmorClass =
+    druid.edition === '2024' && druid.druidCircle === 'Circle of the Moon'
+      ? Math.max(beast.armorClass, 13 + getAbilityModifier(druid.wisdom))
+      : beast.armorClass;
+
+  // Base passive perception from merged skill bonuses
+  const basePassivePerception = 10 + skillBonuses['Perception'];
+
+  // Apply wildshape-active trait modifications to movement, senses, AC,
+  // passive perception, and initiative
+  const druidStatMods = applyTraitModificationsToDruidStats(
+    traits,
+    beast.movement,
+    beast.senses,
+    baseArmorClass,
+    basePassivePerception,
+    hybridAbilities,
+    druidPB
+  );
+
+  const passivePerception = druidStatMods.passivePerception;
 
   // Build the wildshaped druid
   const wildshaped: WildshapedDruid = {
@@ -997,13 +1150,10 @@ export function calculateWildshapedDruid(
           : druid.druidLevel
         : 0,
 
-    // Combat stats from beast (2024 Moon druids can use 13 + Wisdom mod if higher)
-    armorClass:
-      druid.edition === '2024' && druid.druidCircle === 'Circle of the Moon'
-        ? Math.max(beast.armorClass, 13 + getAbilityModifier(druid.wisdom))
-        : beast.armorClass,
-    movement: beast.movement,
-    senses: beast.senses,
+    // Combat stats from beast, with feat/class modifications applied
+    armorClass: druidStatMods.armorClass,
+    movement: druidStatMods.movement,
+    senses: druidStatMods.senses,
 
     // Perception from merged skills
     passivePerception,
@@ -1016,6 +1166,7 @@ export function calculateWildshapedDruid(
     savingThrowBonuses: finalSavingThrowBonuses,
     skillProficiencies,
     skillBonuses,
+    initiativeBonuses: druidStatMods.initiativeBonuses,
 
     // Merged traits and actions
     traits,

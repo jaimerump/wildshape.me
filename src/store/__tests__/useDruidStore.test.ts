@@ -78,4 +78,27 @@ describe('useDruidStore', () => {
     expect(state.name).toBe('Renamed Druid');
     expect(state.druids[state.activeDruidId].name).toBe('Renamed Druid');
   });
+
+  it('toggleFeat adds and removes a feat from the active druid', () => {
+    useDruidStore.getState().toggleFeat('Mobile');
+    let state = useDruidStore.getState();
+    expect(state.feats).toEqual(['Mobile']);
+    expect(state.druids[state.activeDruidId].feats).toEqual(['Mobile']);
+
+    useDruidStore.getState().toggleFeat('Mobile');
+    state = useDruidStore.getState();
+    expect(state.feats).toEqual([]);
+    expect(state.druids[state.activeDruidId].feats).toEqual([]);
+  });
+
+  it('setEdition clears selected feats', () => {
+    useDruidStore.getState().toggleFeat('Mobile');
+    expect(useDruidStore.getState().feats).toEqual(['Mobile']);
+
+    useDruidStore.getState().setEdition('2014');
+    const state = useDruidStore.getState();
+    expect(state.edition).toBe('2014');
+    expect(state.feats).toEqual([]);
+    expect(state.druids[state.activeDruidId].feats).toEqual([]);
+  });
 });

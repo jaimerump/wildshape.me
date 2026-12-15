@@ -23,6 +23,7 @@ interface DruidStoreState extends DruidRecord {
   setSavingThrowOverride: (ability: AbilityName, value: number | null) => void;
   setSkillProficiency: (skill: string, level: ProficiencyLevel | null) => void;
   setSkillOverride: (skill: string, value: number | null) => void;
+  toggleFeat: (featName: string) => void;
   setDruidName: (name: string) => void;
   createDruid: (name: string) => string;
   deleteDruid: (id: string) => void;
@@ -55,7 +56,8 @@ export const useDruidStore = create<DruidStoreState>()(
         druidOrder: [initial.id],
         activeDruidId: initial.id,
 
-        setEdition: (edition) => applyToActive({ edition, druidCircle: null }),
+        setEdition: (edition) =>
+          applyToActive({ edition, druidCircle: null, feats: [] }),
         setDruidLevel: (level) =>
           applyToActive({ druidLevel: Math.min(20, Math.max(2, level)) }),
         setDruidCircle: (circle) => applyToActive({ druidCircle: circle }),
@@ -115,6 +117,14 @@ export const useDruidStore = create<DruidStoreState>()(
             }
             return { skillOverrides: overrides };
           }),
+        toggleFeat: (featName) =>
+          applyToActive((record) => {
+            const current = record.feats;
+            const next = current.includes(featName)
+              ? current.filter((f) => f !== featName)
+              : [...current, featName];
+            return { feats: next };
+          }),
         setTraitChoice: (groupKey, choiceLabel) =>
           applyToActive((record) => ({
             traitChoices: { ...record.traitChoices, [groupKey]: choiceLabel },
@@ -168,7 +178,7 @@ export const useDruidStore = create<DruidStoreState>()(
     {
       name: 'druid-storage',
       storage: createJSONStorage(() => AsyncStorage),
-      version: 1,
+      version: 2,
       migrate: migrateDruidStorage,
     }
   )

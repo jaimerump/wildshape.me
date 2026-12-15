@@ -53,7 +53,7 @@ describe('migrateDruidStorage', () => {
     expect(migrated.strength).toBe(10);
   });
 
-  it('passes through unchanged when already at version 1', () => {
+  it('preserves content when already at version 2', () => {
     const record = recordFromDefaults('Already Migrated');
     const alreadyMigrated = {
       ...record,
@@ -62,7 +62,26 @@ describe('migrateDruidStorage', () => {
       activeDruidId: record.id,
     };
 
-    expect(migrateDruidStorage(alreadyMigrated, 1)).toBe(alreadyMigrated);
+    expect(migrateDruidStorage(alreadyMigrated, 2)).toStrictEqual(
+      alreadyMigrated
+    );
+  });
+
+  it('adds a feats array to version 1 records that lack one', () => {
+    const record = recordFromDefaults('No Feats Yet');
+    // Simulate a v1 record persisted before the feats field existed
+    const { feats: _omitted, ...recordWithoutFeats } = record;
+    const v1State = {
+      ...recordWithoutFeats,
+      druids: { [record.id]: recordWithoutFeats },
+      druidOrder: [record.id],
+      activeDruidId: record.id,
+    };
+
+    const migrated = migrateDruidStorage(v1State, 1);
+
+    expect(migrated.feats).toEqual([]);
+    expect(migrated.druids[record.id].feats).toEqual([]);
   });
 });
 

@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 
 import { AbilityScoreInput } from '../components/AbilityScoreInput';
 import { ClassActionsSection } from '../components/ClassActionsSection';
+import { FeatsSection } from '../components/FeatsSection';
 import { PassiveTraitsSection } from '../components/PassiveTraitsSection';
 import { SavingThrowsSection } from '../components/SavingThrowsSection';
 import { SkillsSection } from '../components/SkillsSection';
@@ -67,6 +68,10 @@ export function CharacterSetupScreen() {
 
       <View className="bg-white rounded-xl p-4 mt-4 shadow-sm">
         <SkillsSection />
+      </View>
+
+      <View className="bg-white rounded-xl p-4 mt-4 shadow-sm">
+        <FeatsSection />
       </View>
 
       <View className="bg-white rounded-xl p-4 mt-4 shadow-sm">

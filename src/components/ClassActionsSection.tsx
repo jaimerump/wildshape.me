@@ -3,9 +3,20 @@ import { Text, View } from 'react-native';
 
 import actions2014 from '../data/class_actions_2014.json';
 import actions2024 from '../data/class_actions_2024.json';
-import { ClassAction, DnDClass, Edition, SpeciesAction } from '../models';
+import {
+  AbilityName,
+  ClassAction,
+  DnDClass,
+  Edition,
+  SpeciesAction,
+} from '../models';
 import { useDruidStore } from '../store/useDruidStore';
 import { getActiveClassActions } from '../utils/calculations/classFeatures';
+import {
+  getFeatSaveDc,
+  getSelectedQualifyingFeats,
+} from '../utils/calculations/feats';
+import { getProficiencyBonusFromLevel } from '../utils/calculations/proficiencyBonus';
 import { filterActionsForWildshape } from '../utils/calculations/wildshapeRelevance';
 
 interface DisplayAction {
@@ -23,6 +34,7 @@ interface DisplayAction {
   alternativeDamageTypes?: string[];
   description: string;
   additionalEffects?: string;
+  saveDc?: number;
 }
 
 interface Props {
@@ -32,6 +44,14 @@ interface Props {
   wildshaped?: boolean;
   /** Whether the druid has the Beast Spells feature (only used when wildshaped). */
   beastSpellsAvailable?: boolean;
+  /**
+   * Ability scores used to compute feat save DCs. Defaults to the druid's own
+   * scores; the Wild Shape screen passes the hybrid (beast physical / druid
+   * mental) scores so e.g. a Constitution-based DC uses the beast's score.
+   */
+  abilityScores?: Record<AbilityName, number>;
+  /** Proficiency bonus used to compute feat save DCs. Defaults to the druid's. */
+  proficiencyBonus?: number;
 }
 
 const CLASS_DEFS: Record<Edition, DnDClass> = {
@@ -56,10 +76,19 @@ export function ClassActionsSection({
   beastName,
   wildshaped = false,
   beastSpellsAvailable = false,
+  abilityScores,
+  proficiencyBonus,
 }: Props) {
   const edition = useDruidStore((s) => s.edition);
   const druidLevel = useDruidStore((s) => s.druidLevel);
   const druidCircle = useDruidStore((s) => s.druidCircle);
+  const feats = useDruidStore((s) => s.feats);
+  const strength = useDruidStore((s) => s.strength);
+  const dexterity = useDruidStore((s) => s.dexterity);
+  const constitution = useDruidStore((s) => s.constitution);
+  const intelligence = useDruidStore((s) => s.intelligence);
+  const wisdom = useDruidStore((s) => s.wisdom);
+  const charisma = useDruidStore((s) => s.charisma);
 
   const activeClassActions = getActiveClassActions(
     CLASS_DEFS[edition],
@@ -70,6 +99,27 @@ export function ClassActionsSection({
   const visibleClassActions = wildshaped
     ? filterActionsForWildshape(activeClassActions, beastSpellsAvailable)
     : activeClassActions;
+
+  const abilities: Record<AbilityName, number> = {
+    strength,
+    dexterity,
+    constitution,
+    intelligence,
+    wisdom,
+    charisma,
+  };
+  const selectedFeats = getSelectedQualifyingFeats(
+    feats,
+    edition,
+    druidLevel,
+    abilities
+  );
+
+  // Ability scores and proficiency bonus used to compute feat save DCs. While
+  // wildshaped the caller passes the hybrid scores and retained PB.
+  const dcAbilities = abilityScores ?? abilities;
+  const dcProficiencyBonus =
+    proficiencyBonus ?? getProficiencyBonusFromLevel(druidLevel);
 
   const allActions: DisplayAction[] = [
     ...visibleClassActions.map((a) => ({
@@ -103,6 +153,27 @@ export function ClassActionsSection({
       description: a.description,
       additionalEffects: a.additionalEffects,
     })),
+    ...selectedFeats.flatMap((feat) =>
+      feat.actions.map((a) => ({
+        name: a.name,
+        actionType: a.actionType,
+        levelRequirement: feat.levelRequirement,
+        sourceLabel: feat.name,
+        attackType: a.attackType,
+        toHitBonus: a.toHitBonus,
+        reach: a.reach,
+        range: a.range,
+        targets: a.targets,
+        damage: a.damage,
+        damageType: a.damageType,
+        alternativeDamageTypes: a.alternativeDamageTypes,
+        description: a.description,
+        additionalEffects: a.additionalEffects,
+        saveDc: a.saveDc
+          ? getFeatSaveDc(a.saveDc, dcAbilities, dcProficiencyBonus)
+          : undefined,
+      }))
+    ),
   ];
 
   const sortedActions = [...allActions].sort((a, b) => {
@@ -139,7 +210,8 @@ export function ClassActionsSection({
             action.range ||
             action.targets != null ||
             action.damage ||
-            action.damageType) && (
+            action.damageType ||
+            action.saveDc != null) && (
             <View className="flex-row items-center gap-2 flex-wrap mt-1">
               {action.attackType && (
                 <Text className="text-xs text-orange-700">
@@ -173,6 +245,11 @@ export function ClassActionsSection({
                   {action.damageType && action.alternativeDamageTypes?.length
                     ? ` or ${action.alternativeDamageTypes.join(' or ')}`
                     : ''}
+                </Text>
+              )}
+              {action.saveDc != null && (
+                <Text className="text-xs text-gray-500">
+                  Save DC {action.saveDc}
                 </Text>
               )}
             </View>
