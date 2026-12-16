@@ -4,6 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Spell } from '../models';
 import { useDruidStore } from '../store/useDruidStore';
 import { getSpellsForEdition } from '../utils/calculations/spells';
+import { CollapsibleSection } from './CollapsibleSection';
 
 /**
  * A one-line summary of what the spell grants while wildshaped.
@@ -56,12 +57,10 @@ export function SpellsSection() {
   );
 
   return (
-    <View>
-      <Text className="text-lg font-semibold mb-1 text-gray-800">Spells</Text>
-      <Text className="text-sm text-gray-500 mb-3">
-        Spells you can concentrate on while Wild Shaped that affect your beast
-        form. Select those currently active.
-      </Text>
+    <CollapsibleSection
+      title="Spells"
+      subtitle="Spells you can concentrate on while Wild Shaped that affect your beast form. Select those currently active."
+    >
       {spells.map((spell, index) => (
         <View
           key={spell.name}
@@ -74,6 +73,6 @@ export function SpellsSection() {
           />
         </View>
       ))}
-    </View>
+    </CollapsibleSection>
   );
 }
