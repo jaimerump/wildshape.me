@@ -2855,4 +2855,186 @@ describe('calculateWildshapedDruid', () => {
       expect(withFeat).toBe(withoutFeat + 2);
     });
   });
+
+  describe('Spell trait modifications', () => {
+    const spellDruid = (
+      modifies: NonNullable<import('../../../models').SpellTrait['modifies']>
+    ) =>
+      createMockDruid({
+        edition: '2024',
+        druidLevel: 5,
+        traits: [
+          {
+            source: 'spell',
+            name: 'Test Spell',
+            description: 'A test spell.',
+            modifies,
+          },
+        ],
+      });
+
+    it('raises AC to the Barkskin floor without lowering a tougher form', () => {
+      const mod = [
+        {
+          targetType: 'druid' as const,
+          field: 'armorClass',
+          operation: 'max' as const,
+          value: 17,
+        },
+      ];
+
+      const lowAcBeast = createFullMockBeast({
+        edition: '2024',
+        armorClass: 13,
+      });
+      expect(
+        calculateWildshapedDruid(spellDruid(mod), lowAcBeast).armorClass
+      ).toBe(17);
+
+      const highAcBeast = createFullMockBeast({
+        edition: '2024',
+        armorClass: 18,
+      });
+      expect(
+        calculateWildshapedDruid(spellDruid(mod), highAcBeast).armorClass
+      ).toBe(18);
+    });
+
+    it('grants Darkvision 60 as a floor, keeping a greater beast value', () => {
+      const mod = [
+        {
+          targetType: 'druid' as const,
+          field: 'darkvision',
+          operation: 'max' as const,
+          value: 60,
+        },
+      ];
+
+      const dim = {
+        ...createFullMockBeast({ edition: '2024' }),
+        senses: { darkvision: 30 },
+      };
+      expect(
+        calculateWildshapedDruid(spellDruid(mod), dim).senses.darkvision
+      ).toBe(60);
+
+      const keen = {
+        ...createFullMockBeast({ edition: '2024' }),
+        senses: { darkvision: 120 },
+      };
+      expect(
+        calculateWildshapedDruid(spellDruid(mod), keen).senses.darkvision
+      ).toBe(120);
+    });
+
+    it('adds Longstrider to every present speed but creates none', () => {
+      const mod = [
+        {
+          targetType: 'druid' as const,
+          field: 'allMovement',
+          operation: 'add' as const,
+          value: 10,
+        },
+      ];
+      const beast = createFullMockBeast({
+        edition: '2024',
+        movement: { walking: 40, swimming: 20 },
+      });
+
+      const wildshaped = calculateWildshapedDruid(spellDruid(mod), beast);
+
+      expect(wildshaped.movement.walking).toBe(50);
+      expect(wildshaped.movement.swimming).toBe(30);
+      expect(wildshaped.movement.flying).toBeUndefined();
+    });
+
+    it('triples jump distance via the jump multiplier (Jump)', () => {
+      const mod = [
+        { targetType: 'druid' as const, field: 'jumpMultiplier', value: 3 },
+      ];
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      expect(
+        calculateWildshapedDruid(spellDruid(mod), beast).jumpMultiplier
+      ).toBe(3);
+    });
+
+    it('doubles carrying capacity via the multiplier (Bull’s Strength)', () => {
+      const mod = [
+        {
+          targetType: 'druid' as const,
+          field: 'carryingCapacityMultiplier',
+          value: 2,
+        },
+      ];
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      expect(
+        calculateWildshapedDruid(spellDruid(mod), beast)
+          .carryingCapacityMultiplier
+      ).toBe(2);
+    });
+
+    it('shifts size up and down a category, clamped at the extremes', () => {
+      const enlarge = [
+        {
+          targetType: 'druid' as const,
+          field: 'size',
+          operation: 'add' as const,
+          value: 1,
+        },
+      ];
+      const reduce = [
+        {
+          targetType: 'druid' as const,
+          field: 'size',
+          operation: 'add' as const,
+          value: -1,
+        },
+      ];
+
+      const medium = createFullMockBeast({ edition: '2024', size: 'Medium' });
+      expect(calculateWildshapedDruid(spellDruid(enlarge), medium).size).toBe(
+        'Large'
+      );
+      expect(calculateWildshapedDruid(spellDruid(reduce), medium).size).toBe(
+        'Small'
+      );
+
+      const gargantuan = createFullMockBeast({
+        edition: '2024',
+        size: 'Gargantuan',
+      });
+      expect(
+        calculateWildshapedDruid(spellDruid(enlarge), gargantuan).size
+      ).toBe('Gargantuan');
+
+      const tiny = createFullMockBeast({ edition: '2024', size: 'Tiny' });
+      expect(calculateWildshapedDruid(spellDruid(reduce), tiny).size).toBe(
+        'Tiny'
+      );
+    });
+
+    it('adds a flat bonus to a skill (Pass without Trace +10 Stealth)', () => {
+      const mod = [
+        {
+          targetType: 'skill' as const,
+          targetName: 'Stealth',
+          field: 'bonus',
+          operation: 'add' as const,
+          value: 10,
+        },
+      ];
+      const beast = createFullMockBeast({ edition: '2024' });
+
+      const base = calculateWildshapedDruid(
+        createMockDruid({ edition: '2024', druidLevel: 5 }),
+        beast
+      ).skillBonuses.Stealth;
+      const withSpell = calculateWildshapedDruid(spellDruid(mod), beast)
+        .skillBonuses.Stealth;
+
+      expect(withSpell).toBe(base + 10);
+    });
+  });
 });

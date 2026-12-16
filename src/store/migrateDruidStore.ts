@@ -19,6 +19,7 @@ export interface DruidRecord {
   skillOverrides: Partial<Record<string, number>>;
   traitChoices: Record<string, string>;
   feats: string[];
+  spells: string[];
 }
 
 export interface MultiDruidData extends DruidRecord {
@@ -46,6 +47,7 @@ export function recordFromDefaults(name: string): DruidRecord {
     skillOverrides: {},
     traitChoices: {},
     feats: [],
+    spells: [],
   };
 }
 
@@ -76,12 +78,18 @@ export function migrateDruidStorage(
   }
 
   // v1 -> v2: ensure every record has a feats array
+  // v2 -> v3: ensure every record has a spells array
   const druids = Object.fromEntries(
     Object.entries(data.druids).map(([id, record]) => [
       id,
-      { ...record, feats: record.feats ?? [] },
+      { ...record, feats: record.feats ?? [], spells: record.spells ?? [] },
     ])
   );
 
-  return { ...data, feats: data.feats ?? [], druids };
+  return {
+    ...data,
+    feats: data.feats ?? [],
+    spells: data.spells ?? [],
+    druids,
+  };
 }

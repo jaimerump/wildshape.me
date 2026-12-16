@@ -145,7 +145,7 @@ export type DynamicValue =
   | { type: 'proficiencyBonus' };
 
 export interface TraitModification {
-  targetType: 'druid' | 'action' | 'trait' | 'savingThrow';
+  targetType: 'druid' | 'action' | 'trait' | 'savingThrow' | 'skill';
   targetName?: string;
   field: string;
   operation?: 'replace' | 'add' | 'addToArray' | 'max';
@@ -173,6 +173,13 @@ export interface FeatTrait {
   modifies?: TraitModification[];
 }
 
+export interface SpellTrait {
+  source: 'spell';
+  name: string;
+  description: string;
+  modifies?: TraitModification[];
+}
+
 export interface EquipmentTrait {
   source: 'equipment';
   name: string;
@@ -180,7 +187,12 @@ export interface EquipmentTrait {
   equipmentName: string;
 }
 
-export type Trait = SpeciesTrait | ClassTrait | FeatTrait | EquipmentTrait;
+export type Trait =
+  | SpeciesTrait
+  | ClassTrait
+  | FeatTrait
+  | SpellTrait
+  | EquipmentTrait;
 
 /**
  * Base properties shared by all action variants
@@ -376,6 +388,13 @@ export interface WildshapedDruid extends Creature {
   // Flat bonuses to initiative granted by feats/class features (e.g. Alert)
   initiativeBonuses?: number[];
 
+  // Multiplier applied to jump distances by spells (e.g. Jump). Defaults to 1.
+  jumpMultiplier?: number;
+
+  // Multiplier applied to carrying capacity by spells (e.g. Enhance Ability:
+  // Bull's Strength). Defaults to 1.
+  carryingCapacityMultiplier?: number;
+
   // Retained druid properties
   totalCharacterLevel: number;
   druidLevel: number;
@@ -429,4 +448,18 @@ export interface Feat {
   abilityPrerequisites?: AbilityPrerequisite[];
   traits: FeatTrait[];
   actions: FeatAction[];
+}
+
+/**
+ * A spell a druid can concentrate on while wildshaped. Only the clauses that
+ * interact with Wild Shape are modeled: stat-modifying clauses live on spell
+ * traits' `modifies`, and clauses with no modeled stat (e.g. damage
+ * resistances) are shown as descriptive traits.
+ */
+export interface Spell {
+  name: string;
+  edition: Edition;
+  /** The spell's level (1–9), shown as info; selection is not gated by it. */
+  spellLevel: number;
+  traits: SpellTrait[];
 }

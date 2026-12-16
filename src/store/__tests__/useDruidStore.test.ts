@@ -101,4 +101,27 @@ describe('useDruidStore', () => {
     expect(state.feats).toEqual([]);
     expect(state.druids[state.activeDruidId].feats).toEqual([]);
   });
+
+  it('toggleSpell adds and removes a spell from the active druid', () => {
+    useDruidStore.getState().toggleSpell('Barkskin');
+    let state = useDruidStore.getState();
+    expect(state.spells).toEqual(['Barkskin']);
+    expect(state.druids[state.activeDruidId].spells).toEqual(['Barkskin']);
+
+    useDruidStore.getState().toggleSpell('Barkskin');
+    state = useDruidStore.getState();
+    expect(state.spells).toEqual([]);
+    expect(state.druids[state.activeDruidId].spells).toEqual([]);
+  });
+
+  it('setEdition clears selected spells', () => {
+    useDruidStore.getState().toggleSpell('Barkskin');
+    expect(useDruidStore.getState().spells).toEqual(['Barkskin']);
+
+    useDruidStore.getState().setEdition('2014');
+    const state = useDruidStore.getState();
+    expect(state.edition).toBe('2014');
+    expect(state.spells).toEqual([]);
+    expect(state.druids[state.activeDruidId].spells).toEqual([]);
+  });
 });
