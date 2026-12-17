@@ -17,6 +17,7 @@ import {
   getSelectedQualifyingFeats,
 } from '../utils/calculations/feats';
 import { getProficiencyBonusFromLevel } from '../utils/calculations/proficiencyBonus';
+import { hasDamageSubtraction } from '../utils/calculations/damage';
 import { filterActionsForWildshape } from '../utils/calculations/wildshapeRelevance';
 
 interface DisplayAction {
@@ -244,6 +245,9 @@ export function ClassActionsSection({
                   {[action.damage, action.damageType].filter(Boolean).join(' ')}
                   {action.damageType && action.alternativeDamageTypes?.length
                     ? ` or ${action.alternativeDamageTypes.join(' or ')}`
+                    : ''}
+                  {action.damage && hasDamageSubtraction(action.damage)
+                    ? ' (minimum 1)'
                     : ''}
                 </Text>
               )}

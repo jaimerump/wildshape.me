@@ -17,6 +17,10 @@ import {
   getFeatTraits,
   getSelectedQualifyingFeats,
 } from '../utils/calculations/feats';
+import {
+  getSelectedSpells,
+  getSpellTraits,
+} from '../utils/calculations/spells';
 import { ChoiceDropdown } from './ChoiceDropdown';
 
 const FIELD_LABELS: Record<string, string> = {
@@ -35,6 +39,10 @@ const FIELD_LABELS: Record<string, string> = {
   armorClass: 'Armor Class',
   passivePerception: 'Passive Perception',
   initiative: 'Initiative',
+  allMovement: 'All Speeds',
+  jumpMultiplier: 'Jump Distance',
+  carryingCapacityMultiplier: 'Carrying Capacity',
+  size: 'Size',
   darkvision: 'Darkvision',
   blindsight: 'Blindsight',
   tremorsense: 'Tremorsense',
@@ -71,7 +79,9 @@ const CLASS_DEFS: Record<Edition, DnDClass> = {
 
 function TraitCard({ trait, divider }: { trait: Trait; divider: boolean }) {
   const modifies =
-    trait.source === 'class' || trait.source === 'feat'
+    trait.source === 'class' ||
+    trait.source === 'feat' ||
+    trait.source === 'spell'
       ? trait.modifies
       : undefined;
   return (
@@ -90,6 +100,9 @@ function TraitCard({ trait, divider }: { trait: Trait; divider: boolean }) {
         )}
         {trait.source === 'feat' && (
           <Text className="text-xs text-gray-500">Feat</Text>
+        )}
+        {trait.source === 'spell' && (
+          <Text className="text-xs text-gray-500">Spell</Text>
         )}
       </View>
       <Text className="text-sm text-gray-600 mt-1">{trait.description}</Text>
@@ -132,6 +145,7 @@ export function PassiveTraitsSection({ traits }: PassiveTraitsSectionProps) {
   const traitChoices = useDruidStore((s) => s.traitChoices);
   const setTraitChoice = useDruidStore((s) => s.setTraitChoice);
   const feats = useDruidStore((s) => s.feats);
+  const spells = useDruidStore((s) => s.spells);
   const strength = useDruidStore((s) => s.strength);
   const dexterity = useDruidStore((s) => s.dexterity);
   const constitution = useDruidStore((s) => s.constitution);
@@ -153,6 +167,7 @@ export function PassiveTraitsSection({ traits }: PassiveTraitsSectionProps) {
     ...getFeatTraits(
       getSelectedQualifyingFeats(feats, edition, druidLevel, abilities)
     ),
+    ...getSpellTraits(getSelectedSpells(spells, edition)),
   ];
 
   // Partition into ungrouped and grouped

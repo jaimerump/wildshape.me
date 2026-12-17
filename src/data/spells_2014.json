@@ -1,0 +1,241 @@
+[
+  {
+    "name": "Jump",
+    "edition": "2014",
+    "spellLevel": 1,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Jump",
+        "description": "Until the spell ends, the target's jump distance is tripled.",
+        "modifies": [
+          { "targetType": "druid", "field": "jumpMultiplier", "value": 3 }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Longstrider",
+    "edition": "2014",
+    "spellLevel": 1,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Longstrider",
+        "description": "The target's speed increases by 10 feet until the spell ends.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "allMovement",
+            "operation": "add",
+            "value": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Barkskin",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Barkskin",
+        "description": "Until the spell ends, the target's skin has a rough, bark-like appearance, and the target's AC can't be less than 16, regardless of what kind of armor it is wearing.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "armorClass",
+            "operation": "max",
+            "value": 16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Darkvision",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Darkvision",
+        "description": "The target gains darkvision out to a range of 60 feet for the duration.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "darkvision",
+            "operation": "max",
+            "value": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Enhance Ability: Bull's Strength",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Enhance Ability: Bull's Strength",
+        "description": "The target has advantage on Strength checks, and its carrying capacity doubles.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "carryingCapacityMultiplier",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Enlarge",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Enlarge",
+        "description": "The target's size increases by one category. Until the spell ends, the target also has advantage on Strength checks and Strength saving throws, and its weapons deal an extra 1d4 damage on a hit.",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "size",
+            "operation": "add",
+            "value": 1
+          },
+          {
+            "targetType": "action",
+            "field": "damage",
+            "operation": "addDie",
+            "value": "1d4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Reduce",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Reduce",
+        "description": "The target's size decreases by one category. Until the spell ends, the target also has disadvantage on Strength checks and Strength saving throws, and its weapons deal 1d4 less damage on a hit (minimum 1 damage).",
+        "modifies": [
+          {
+            "targetType": "druid",
+            "field": "size",
+            "operation": "add",
+            "value": -1
+          },
+          {
+            "targetType": "action",
+            "field": "damage",
+            "operation": "subtractDie",
+            "value": "1d4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Pass without Trace",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Pass without Trace",
+        "description": "The target gains a +10 bonus to Dexterity (Stealth) checks and can't be tracked except by magical means.",
+        "modifies": [
+          {
+            "targetType": "skill",
+            "targetName": "Stealth",
+            "field": "bonus",
+            "operation": "add",
+            "value": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Protection from Poison",
+    "edition": "2014",
+    "spellLevel": 2,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Protection from Poison",
+        "description": "For the duration, the target has resistance to poison damage and advantage on saving throws against being poisoned."
+      }
+    ]
+  },
+  {
+    "name": "Water Breathing",
+    "edition": "2014",
+    "spellLevel": 3,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Water Breathing",
+        "description": "Until the spell ends, the target can breathe underwater."
+      }
+    ]
+  },
+  {
+    "name": "Water Walk",
+    "edition": "2014",
+    "spellLevel": 3,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Water Walk",
+        "description": "Until the spell ends, the target can move across any liquid surface—such as water, acid, mud, snow, quicksand, or lava—as if it were harmless solid ground."
+      }
+    ]
+  },
+  {
+    "name": "Fire Shield",
+    "edition": "2014",
+    "spellLevel": 4,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Fire Shield",
+        "description": "You are protected by a warm shield, which grants you resistance to cold damage, or a chill shield, which grants you resistance to fire damage. The shield also sheds bright light and deals fire or cold damage to creatures that hit you with a melee attack."
+      }
+    ]
+  },
+  {
+    "name": "Stoneskin",
+    "edition": "2014",
+    "spellLevel": 4,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Stoneskin",
+        "description": "Until the spell ends, the target has resistance to nonmagical bludgeoning, piercing, and slashing damage."
+      }
+    ]
+  },
+  {
+    "name": "Primordial Ward",
+    "edition": "2014",
+    "spellLevel": 6,
+    "traits": [
+      {
+        "source": "spell",
+        "name": "Primordial Ward",
+        "description": "You have resistance to acid, cold, fire, lightning, and thunder damage for the duration. You can also forgo that resistance to one of those damage types to gain immunity to it until the end of your next turn."
+      }
+    ]
+  }
+]

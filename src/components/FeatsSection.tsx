@@ -7,6 +7,7 @@ import {
   getFeatsForEdition,
   qualifiesForFeat,
 } from '../utils/calculations/feats';
+import { CollapsibleSection } from './CollapsibleSection';
 
 const ABILITY_ABBREV: Record<AbilityName, string> = {
   strength: 'Str',
@@ -109,12 +110,10 @@ export function FeatsSection() {
   );
 
   return (
-    <View>
-      <Text className="text-lg font-semibold mb-1 text-gray-800">Feats</Text>
-      <Text className="text-sm text-gray-500 mb-3">
-        Only feats that interact with Wild Shape are listed. Feats you do not
-        qualify for are dimmed.
-      </Text>
+    <CollapsibleSection
+      title="Feats"
+      subtitle="Only feats that interact with Wild Shape are listed. Feats you do not qualify for are dimmed."
+    >
       {feats.map((feat, index) => (
         <View
           key={feat.name}
@@ -128,6 +127,6 @@ export function FeatsSection() {
           />
         </View>
       ))}
-    </View>
+    </CollapsibleSection>
   );
 }

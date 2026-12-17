@@ -28,8 +28,13 @@ import {
   getFeatTraits,
   getSelectedQualifyingFeats,
 } from '../utils/calculations/feats';
+import {
+  getSelectedSpells,
+  getSpellTraits,
+} from '../utils/calculations/spells';
 import { getInitiativeBonus } from '../utils/calculations/initiative';
 import { getJumpDistances } from '../utils/calculations/jumping';
+import { normalizeSkillName } from '../utils/calculations/skills';
 import {
   getProficiencyBonusFromCR,
   getProficiencyBonusFromLevel,
@@ -128,6 +133,7 @@ export function WildShapeScreen() {
   );
   const skillProficiencies = useDruidStore((s) => s.skillProficiencies);
   const feats = useDruidStore((s) => s.feats);
+  const spells = useDruidStore((s) => s.spells);
 
   const [selectedBeast, setSelectedBeast] = useState<Beast | null>(null);
 
@@ -179,6 +185,7 @@ export function WildShapeScreen() {
     );
     const featTraits = getFeatTraits(selectedFeats);
     const featActions = getFeatActions(selectedFeats);
+    const spellTraits = getSpellTraits(getSelectedSpells(spells, edition));
 
     const druidObj: Druid = {
       id: druidId,
@@ -200,7 +207,7 @@ export function WildShapeScreen() {
       languages: [],
       savingThrowProficiencies,
       skillProficiencies,
-      traits: [...activeTraits, ...featTraits],
+      traits: [...activeTraits, ...featTraits, ...spellTraits],
       actions: featActions,
       equipment: [],
       totalCharacterLevel: druidLevel,
@@ -377,18 +384,36 @@ export function WildShapeScreen() {
             ) : null;
           })()}
 
-          {/* Skills */}
-          {wildshaped.skillProficiencies.length > 0 && (
-            <Text className="text-sm text-gray-700 mb-1">
-              <Text className="font-semibold">Skills: </Text>
-              {wildshaped.skillProficiencies
-                .map(
-                  ({ skill }) =>
-                    `${skill} ${formatModifier(wildshaped.skillBonuses[skill])}`
-                )
-                .join(', ')}
-            </Text>
-          )}
+          {/* Skills — proficient skills plus any boosted by a trait/spell */}
+          {(() => {
+            const profSkills = wildshaped.skillProficiencies.map(
+              (p) => p.skill
+            );
+            const modifiedSkills = wildshaped.traits
+              .flatMap((t) =>
+                t.source === 'class' ||
+                t.source === 'feat' ||
+                t.source === 'spell'
+                  ? (t.modifies ?? [])
+                  : []
+              )
+              .filter((m) => m.targetType === 'skill' && m.targetName)
+              .map((m) => normalizeSkillName(m.targetName as string));
+            const skills = Array.from(
+              new Set([...profSkills, ...modifiedSkills])
+            ).sort();
+            return skills.length > 0 ? (
+              <Text className="text-sm text-gray-700 mb-1">
+                <Text className="font-semibold">Skills: </Text>
+                {skills
+                  .map(
+                    (skill) =>
+                      `${skill} ${formatModifier(wildshaped.skillBonuses[skill])}`
+                  )
+                  .join(', ')}
+              </Text>
+            ) : null;
+          })()}
 
           {/* Senses */}
           <Text className="text-sm text-gray-700 mb-1">
@@ -428,7 +453,8 @@ export function WildShapeScreen() {
           {(() => {
             const capacity = getCarryingCapacity(
               wildshaped.strength,
-              wildshaped.sourceBeast.carryingCapacitySize ?? wildshaped.size
+              wildshaped.sourceBeast.carryingCapacitySize ?? wildshaped.size,
+              wildshaped.carryingCapacityMultiplier ?? 1
             );
             const rows: [string, number][] = [
               ['Encumbered', capacity.encumbered],
@@ -455,6 +481,7 @@ export function WildShapeScreen() {
           {(() => {
             const jumps = getJumpDistances(wildshaped.strength, {
               overrides: wildshaped.sourceBeast.jumpOverrides,
+              multiplier: wildshaped.jumpMultiplier ?? 1,
             });
             const rows: [string, number][] = [
               ['Running Long Jump', jumps.runningLongJump],

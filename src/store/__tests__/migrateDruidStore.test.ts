@@ -83,6 +83,23 @@ describe('migrateDruidStorage', () => {
     expect(migrated.feats).toEqual([]);
     expect(migrated.druids[record.id].feats).toEqual([]);
   });
+
+  it('adds a spells array to version 2 records that lack one', () => {
+    const record = recordFromDefaults('No Spells Yet');
+    // Simulate a v2 record persisted before the spells field existed
+    const { spells: _omitted, ...recordWithoutSpells } = record;
+    const v2State = {
+      ...recordWithoutSpells,
+      druids: { [record.id]: recordWithoutSpells },
+      druidOrder: [record.id],
+      activeDruidId: record.id,
+    };
+
+    const migrated = migrateDruidStorage(v2State, 2);
+
+    expect(migrated.spells).toEqual([]);
+    expect(migrated.druids[record.id].spells).toEqual([]);
+  });
 });
 
 describe('recordFromDefaults', () => {

@@ -23,6 +23,9 @@ import type {
   TraitModification,
   Movement,
   Senses,
+  ClassTrait,
+  FeatTrait,
+  SpellTrait,
 } from '../../models';
 import {
   getProficiencyBonusFromLevel,
@@ -31,6 +34,7 @@ import {
 import { getSkillBonus, normalizeSkillName } from './skills';
 import { getSavingThrowBonus } from './savingThrows';
 import { getAbilityModifier } from './abilityScores';
+import { addDamageDie, subtractDamageDie } from './damage';
 
 /**
  * Size order for comparison
@@ -43,6 +47,16 @@ const SIZE_ORDER: Record<Size, number> = {
   Huge: 4,
   Gargantuan: 5,
 };
+
+/** Sizes indexed by their order, for shifting a size up or down categories. */
+const SIZE_BY_ORDER: Size[] = [
+  'Tiny',
+  'Small',
+  'Medium',
+  'Large',
+  'Huge',
+  'Gargantuan',
+];
 
 /**
  * Checks if a creature's size falls within equipment's size range.
@@ -615,9 +629,13 @@ function mergeTraits(
     }
   }
 
-  // Add druid's class and feat traits
+  // Add druid's class, feat, and spell traits
   for (const trait of druidTraits) {
-    if (trait.source === 'class' || trait.source === 'feat') {
+    if (
+      trait.source === 'class' ||
+      trait.source === 'feat' ||
+      trait.source === 'spell'
+    ) {
       merged.push(trait);
     }
   }
@@ -704,6 +722,20 @@ function mergeActions(
 }
 
 /**
+ * The trait sources that carry stat-modifying `modifies` clauses retained while
+ * wildshaped: class features, feats, and spells.
+ */
+type ModifyingTrait = ClassTrait | FeatTrait | SpellTrait;
+
+function traitCanModify(trait: Trait): trait is ModifyingTrait {
+  return (
+    trait.source === 'class' ||
+    trait.source === 'feat' ||
+    trait.source === 'spell'
+  );
+}
+
+/**
  * Resolves a DynamicValue or static value to a number.
  */
 function resolveDynamicValue(
@@ -734,11 +766,7 @@ function applyTraitModificationsToSavingThrows(
   const result = { ...savingThrowBonuses };
 
   for (const trait of traits) {
-    if (
-      (trait.source !== 'class' && trait.source !== 'feat') ||
-      !trait.modifies
-    )
-      continue;
+    if (!traitCanModify(trait) || !trait.modifies) continue;
 
     for (const mod of trait.modifies) {
       if (mod.targetType !== 'savingThrow') continue;
@@ -758,6 +786,37 @@ function applyTraitModificationsToSavingThrows(
 }
 
 /**
+ * Applies skill-bonus modifications from wildshape-active traits, e.g. Pass
+ * without Trace's +10 to Stealth. `targetName` is the canonical skill name.
+ */
+function applyTraitModificationsToSkills(
+  traits: Trait[],
+  skillBonuses: Record<string, number>,
+  abilities: Record<AbilityName, number>
+): Record<string, number> {
+  const result = { ...skillBonuses };
+
+  for (const trait of traits) {
+    if (!traitCanModify(trait) || !trait.modifies) continue;
+
+    for (const mod of trait.modifies) {
+      if (mod.targetType !== 'skill') continue;
+      if (!mod.targetName) continue;
+
+      const skill = normalizeSkillName(mod.targetName);
+      const operation = mod.operation ?? 'replace';
+
+      if (operation === 'add') {
+        const addend = resolveDynamicValue(mod.value, abilities);
+        result[skill] = (result[skill] ?? 0) + addend;
+      }
+    }
+  }
+
+  return result;
+}
+
+/**
  * Applies action modifications from wildshape-active class traits.
  * Handles targetType: 'action' modifications such as addToArray.
  */
@@ -768,11 +827,7 @@ function applyTraitModificationsToActions(
   // Collect all action-targeting modifications from class traits
   const mods: TraitModification[] = [];
   for (const trait of traits) {
-    if (
-      (trait.source !== 'class' && trait.source !== 'feat') ||
-      !trait.modifies
-    )
-      continue;
+    if (!traitCanModify(trait) || !trait.modifies) continue;
     for (const mod of trait.modifies) {
       if (mod.targetType === 'action') {
         mods.push(mod);
@@ -795,6 +850,21 @@ function applyTraitModificationsToActions(
         if (!existing.includes(mod.value)) {
           modified = { ...modified, [field]: [...existing, mod.value] };
         }
+      } else if (
+        mod.field === 'damage' &&
+        typeof mod.value === 'string' &&
+        typeof modified.damage === 'string' &&
+        modified.damage.length > 0 &&
+        (mod.operation === 'addDie' || mod.operation === 'subtractDie')
+      ) {
+        // Enlarge/Reduce interpolate a die into every damage-dealing action.
+        modified = {
+          ...modified,
+          damage:
+            mod.operation === 'addDie'
+              ? addDamageDie(modified.damage, mod.value)
+              : subtractDamageDie(modified.damage, mod.value),
+        };
       }
     }
 
@@ -846,12 +916,16 @@ interface DruidStatModifications {
   armorClass: number;
   passivePerception: number;
   initiativeBonuses: number[];
+  size: Size;
+  jumpMultiplier: number;
+  carryingCapacityMultiplier: number;
 }
 
 /**
- * Applies wildshape-active `targetType: 'druid'` modifications from feat (and
- * class) traits to the assembled stat block: movement speeds, senses, armor
- * class, passive perception, and initiative bonuses.
+ * Applies wildshape-active `targetType: 'druid'` modifications from feat, class,
+ * and spell traits to the assembled stat block: movement speeds, senses, armor
+ * class, passive perception, initiative bonuses, size, and the jump / carrying
+ * capacity multipliers.
  */
 function applyTraitModificationsToDruidStats(
   traits: Trait[],
@@ -859,6 +933,7 @@ function applyTraitModificationsToDruidStats(
   senses: Senses,
   armorClass: number,
   passivePerception: number,
+  size: Size,
   abilities: Record<AbilityName, number>,
   proficiencyBonus: number
 ): DruidStatModifications {
@@ -868,14 +943,13 @@ function applyTraitModificationsToDruidStats(
     armorClass,
     passivePerception,
     initiativeBonuses: [],
+    size,
+    jumpMultiplier: 1,
+    carryingCapacityMultiplier: 1,
   };
 
   for (const trait of traits) {
-    if (
-      (trait.source !== 'class' && trait.source !== 'feat') ||
-      !trait.modifies
-    )
-      continue;
+    if (!traitCanModify(trait) || !trait.modifies) continue;
 
     for (const mod of trait.modifies) {
       if (mod.targetType !== 'druid') continue;
@@ -894,6 +968,18 @@ function applyTraitModificationsToDruidStats(
           amount,
           operation
         );
+      } else if (mod.field === 'allMovement') {
+        // Adjust every speed the beast actually has, so e.g. Longstrider never
+        // grants a movement type the beast lacks.
+        for (const field of MOVEMENT_FIELDS) {
+          const current = result.movement[field];
+          if (current === undefined) continue;
+          result.movement[field] = applyNumericOperation(
+            current,
+            amount,
+            operation
+          );
+        }
       } else if ((SENSE_FIELDS as readonly string[]).includes(mod.field)) {
         const field = mod.field as SenseField;
         result.senses[field] = applyNumericOperation(
@@ -915,6 +1001,17 @@ function applyTraitModificationsToDruidStats(
         );
       } else if (mod.field === 'initiative') {
         result.initiativeBonuses.push(amount);
+      } else if (mod.field === 'size') {
+        // Shift the size by `amount` categories, clamped to the valid range.
+        const shifted = Math.min(
+          SIZE_BY_ORDER.length - 1,
+          Math.max(0, SIZE_ORDER[result.size] + amount)
+        );
+        result.size = SIZE_BY_ORDER[shifted];
+      } else if (mod.field === 'jumpMultiplier') {
+        result.jumpMultiplier *= amount;
+      } else if (mod.field === 'carryingCapacityMultiplier') {
+        result.carryingCapacityMultiplier *= amount;
       }
     }
   }
@@ -1098,6 +1195,13 @@ export function calculateWildshapedDruid(
     hybridAbilities
   );
 
+  // Apply wildshape-active trait modifications to skills (e.g. Pass without Trace)
+  const finalSkillBonuses = applyTraitModificationsToSkills(
+    traits,
+    skillBonuses,
+    hybridAbilities
+  );
+
   // Apply wildshape-active trait modifications to actions
   const finalActions = applyTraitModificationsToActions(traits, actions);
 
@@ -1118,6 +1222,7 @@ export function calculateWildshapedDruid(
     beast.senses,
     baseArmorClass,
     basePassivePerception,
+    beast.size,
     hybridAbilities,
     druidPB
   );
@@ -1130,10 +1235,10 @@ export function calculateWildshapedDruid(
     sourceDruid: druid,
     sourceBeast: beast,
 
-    // Basic properties from beast
+    // Basic properties from beast, with spell size changes applied
     name: beast.name,
     edition: beast.edition,
-    size: beast.size,
+    size: druidStatMods.size,
 
     // Hybrid ability scores
     ...hybridAbilities,
@@ -1165,8 +1270,10 @@ export function calculateWildshapedDruid(
     savingThrowProficiencies,
     savingThrowBonuses: finalSavingThrowBonuses,
     skillProficiencies,
-    skillBonuses,
+    skillBonuses: finalSkillBonuses,
     initiativeBonuses: druidStatMods.initiativeBonuses,
+    jumpMultiplier: druidStatMods.jumpMultiplier,
+    carryingCapacityMultiplier: druidStatMods.carryingCapacityMultiplier,
 
     // Merged traits and actions
     traits,
