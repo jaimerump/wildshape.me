@@ -148,7 +148,13 @@ export interface TraitModification {
   targetType: 'druid' | 'action' | 'trait' | 'savingThrow' | 'skill';
   targetName?: string;
   field: string;
-  operation?: 'replace' | 'add' | 'addToArray' | 'max';
+  operation?:
+    | 'replace'
+    | 'add'
+    | 'addToArray'
+    | 'max'
+    | 'addDie'
+    | 'subtractDie';
   value: string | number | boolean | DynamicValue;
   onlyWhileWildshaped?: boolean;
 }

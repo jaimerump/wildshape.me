@@ -108,6 +108,12 @@
             "field": "size",
             "operation": "add",
             "value": 1
+          },
+          {
+            "targetType": "action",
+            "field": "damage",
+            "operation": "addDie",
+            "value": "1d4"
           }
         ]
       }
@@ -128,6 +134,12 @@
             "field": "size",
             "operation": "add",
             "value": -1
+          },
+          {
+            "targetType": "action",
+            "field": "damage",
+            "operation": "subtractDie",
+            "value": "1d4"
           }
         ]
       }

@@ -3036,5 +3036,66 @@ describe('calculateWildshapedDruid', () => {
 
       expect(withSpell).toBe(base + 10);
     });
+
+    const damageBeast = () =>
+      createFullMockBeast({
+        edition: '2024',
+        actions: [
+          {
+            name: 'Bite',
+            actionType: 'Action',
+            description: 'Melee weapon attack',
+            source: 'species',
+            damage: '2d6+3',
+            damageType: 'piercing',
+          },
+          {
+            name: 'Frighten',
+            actionType: 'Action',
+            description: 'No damage',
+            source: 'species',
+          },
+        ],
+      });
+
+    it('interpolates +1d4 into every damage-dealing action (Enlarge)', () => {
+      const mod = [
+        {
+          targetType: 'action' as const,
+          field: 'damage',
+          operation: 'addDie' as const,
+          value: '1d4',
+        },
+      ];
+
+      const actions = calculateWildshapedDruid(
+        spellDruid(mod),
+        damageBeast()
+      ).actions;
+      const bite = actions.find((a) => a.name === 'Bite');
+      const frighten = actions.find((a) => a.name === 'Frighten');
+
+      expect(bite?.damage).toBe('2d6+1d4+3');
+      // An action with no damage is left untouched
+      expect(frighten?.damage).toBeUndefined();
+    });
+
+    it('interpolates -1d4 into every damage-dealing action (Reduce)', () => {
+      const mod = [
+        {
+          targetType: 'action' as const,
+          field: 'damage',
+          operation: 'subtractDie' as const,
+          value: '1d4',
+        },
+      ];
+
+      const bite = calculateWildshapedDruid(
+        spellDruid(mod),
+        damageBeast()
+      ).actions.find((a) => a.name === 'Bite');
+
+      expect(bite?.damage).toBe('2d6-1d4+3');
+    });
   });
 });

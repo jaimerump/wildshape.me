@@ -34,6 +34,7 @@ import {
 import { getSkillBonus, normalizeSkillName } from './skills';
 import { getSavingThrowBonus } from './savingThrows';
 import { getAbilityModifier } from './abilityScores';
+import { addDamageDie, subtractDamageDie } from './damage';
 
 /**
  * Size order for comparison
@@ -849,6 +850,21 @@ function applyTraitModificationsToActions(
         if (!existing.includes(mod.value)) {
           modified = { ...modified, [field]: [...existing, mod.value] };
         }
+      } else if (
+        mod.field === 'damage' &&
+        typeof mod.value === 'string' &&
+        typeof modified.damage === 'string' &&
+        modified.damage.length > 0 &&
+        (mod.operation === 'addDie' || mod.operation === 'subtractDie')
+      ) {
+        // Enlarge/Reduce interpolate a die into every damage-dealing action.
+        modified = {
+          ...modified,
+          damage:
+            mod.operation === 'addDie'
+              ? addDamageDie(modified.damage, mod.value)
+              : subtractDamageDie(modified.damage, mod.value),
+        };
       }
     }
 
